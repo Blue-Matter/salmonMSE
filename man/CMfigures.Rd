@@ -21,6 +21,7 @@
 \alias{CM_recr}
 \alias{CM_esc}
 \alias{CM_F}
+\alias{CM_catch}
 \alias{CM_surv}
 \alias{CM_wt}
 \alias{CM_surv2}
@@ -83,6 +84,8 @@ CM_recr(report, year1 = 1, ci = TRUE)
 CM_esc(report, year1 = 1, ci = TRUE)
 
 CM_F(report, PT = TRUE, year1 = 1, ci = TRUE)
+
+CM_catch(report, PT = TRUE, year1 = 1, ci = TRUE)
 
 CM_surv(report, year1 = 1, ci = TRUE)
 
@@ -252,7 +255,11 @@ vary with annual changes in natural mortality or maturity. \code{\link[=.CM_Srep
 }
 
 \itemize{
-\item \code{CM_F()} returns ggplot of instantaneous fishing mortality
+\item \code{CM_F()} returns ggplot of instantaneous fishing effort (equal to fishing mortality if there is no survival from releases)
+}
+
+\itemize{
+\item \code{CM_catch()} returns ggplot of fishery catch
 }
 
 \itemize{

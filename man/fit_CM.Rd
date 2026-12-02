@@ -76,16 +76,20 @@ Data should passed through a named list with the following entries.
 \item \code{n_r} Integer, number of release strategies for CWT, subset of a hatchery-origin brood year that differ in maturity rate. Default is 1.
 \item \code{cwtrelease} Matrix \verb{[Ldyr, n_r]}, coded wire tag (CWT) releases by \strong{release year and release strategy} (assumes broodyear is release year minus 1)
 \item \code{cwtesc} Array \verb{[Ldyr, Nages, n_r]}. CWT escapement \strong{by release year, age, and release strategy} (assumes broodyear is release year minus 1). Poisson likelihood.
-\item \code{cwtcatPT} Array \verb{[Ldyr, Nages, n_r]}. CWT preterminal catch (juvenile fish), \strong{by release year, age, and release strategy}. Poisson likelihood. Set all values to zero to turn off
+\item \code{cwtcatPT} Array \verb{[Ldyr, Nages, n_r]}. CWT preterminal kept catch (juvenile fish), \strong{by release year, age, and release strategy}. Poisson likelihood. Set all values to zero to turn off
 parameters related to the preterminal fishery.
-\item \code{cwtcatT} Array \verb{[Ldyr, Nages, n_r]}. CWT terminal catch (returning, mature fish), \strong{by release year, age, and release strategy}. Poisson likelihood. Set all values to zero to turn off
+\item \code{cwtcatT} Array \verb{[Ldyr, Nages, n_r]}. CWT terminal kept catch (returning, mature fish), \strong{by release year, age, and release strategy}. Poisson likelihood. Set all values to zero to turn off
 parameters related to the terminal fishery.
 \item \code{bvulPT} Vector length \code{Nages}. Prior mean for the vulnerability at age to the preterminal fishery.
 \item \code{bvulT} Vector length \code{Nages}. Prior mean for the vulnerability at age to the terminal fishery.
-\item \code{RelRegFPT} Vector \code{Ldyr}. Trend in relative regional preterminal fishing mortality. Fishing mortality is estimated by estimating a scaling
-coefficient and annual deviations from this vector. Default is \code{rep(1, d$Ldyr)} (no prior trend) if \code{cwtcatPT} is provided, otherwise zero.
+\item \code{RelRegFPT} Vector \code{Ldyr}. Trend in relative regional preterminal fishing effort. Fishing mortality is estimated by estimating a scaling
+coefficient and annual deviations from this vector. Default is \code{rep(1, d$Ldyr)}, i.e., no prior trend, if \code{cwtcatPT} is provided, otherwise zero.
 \item \code{RelRegFT} Vector \code{Ldyr}. Trend in relative regional terminal fishing mortality.
-Default is \code{rep(1, d$Ldyr)} (no prior trend) if \code{cwtcatT} is provided, otherwise zero.
+Default is \code{rep(1, d$Ldyr)}, i.e., no prior trend, if \code{cwtcatT} is provided, otherwise zero.
+\item \code{releasePT} Vector \code{Ldyr}. Proportion of catch that is released in the preterminal fishery. Default is \code{rep(0, d$Ldyr)}.
+\item \code{releaseT} Vector \code{Ldyr}. Proportion of catch that is released in the terminal fishery. Default is \code{rep(0, d$Ldyr)}.
+\item \code{deltaPT} Numeric, proportion of released fish that die in the preterminal fishery. Default is 1, i.e., 100\% mortality.
+\item \code{deltaT} Numeric, proportion of released fish that die in the terminal fishery. Default is 1, i.e., 100\% mortality.
 \item \code{bmatt} Vector length \code{Nages}. Proportion maturing at age, base values for converting between spawners and egg production at replacement for the stock-recruit relationship. Also the prior means if year-specific
 maturity rates are estimated. \strong{If estimating maturity, you likely want to tune these values to be close to historical values for reference points.}
 \item \code{mobase}. Vector length \code{Nages}. Natural mortality at age, base values for converting between spawners and egg production at replacement for the stock-recruit relationship and the

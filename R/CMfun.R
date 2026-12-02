@@ -173,12 +173,14 @@ CM_fit_pHOS <- function(report, d, year) {
   invisible()
 }
 
-CM_data <- function(obs, year, ylab, xlab = "Year") {
+CM_data <- function(obs, year, ylab, xlab = "Year", ylim) {
 
   if (!is.null(obs) && sum(obs)) {
     if (missing(year)) year <- 1:length(obs)
+    if (missing(ylim)) ylim <- c(0, 1.1) * range(obs, na.rm = TRUE)
+
     plot(year, obs, type = "o", pch = 16, xlim = range(year),
-         ylim = c(0, 1.1) * range(obs, na.rm = TRUE), xlab = xlab, ylab = ylab)
+         ylim = ylim, xlab = xlab, ylab = ylab)
   }
 
   invisible()
@@ -196,7 +198,8 @@ CM_CWTrel <- function(obs, year1, rs_names) {
     geom_point() +
     geom_line() +
     labs(x = "Brood Year", y = "CWT release") +
-    theme(legend.position = "bottom")
+    theme(legend.position = "bottom") +
+    expand_limits(y = 0)
 
   if (length(unique(dat$`Release Strategy`)) == 1) {
     g <- g +
@@ -1014,15 +1017,75 @@ CM_esc <- function(report, year1 = 1, ci = TRUE) {
 
 #' @rdname CMfigures
 #' @returns
-#' - `CM_F()` returns ggplot of instantaneous fishing mortality
+#' - `CM_F()` returns ggplot of instantaneous fishing effort (equal to fishing mortality if there is no survival from releases)
 #' @export
 CM_F <- function(report, PT = TRUE, year1 = 1, ci = TRUE) {
   .CM_ts(
     report, year1, ci,
     var = ifelse(PT, "FPT", "FT"),
-    ylab = ifelse(PT, "Preterminal fishing mortality", "Terminal fishing mortality"),
+    ylab = ifelse(PT, "Preterminal fishing effort", "Terminal fishing effort"),
     xlab = "Calendar Year"
   )
+}
+
+#' @rdname CMfigures
+#' @returns
+#' - `CM_catch()` returns ggplot of fishery catch
+#' @export
+CM_catch <- function(report, PT = TRUE, year1 = 1, ci = TRUE) {
+  total <- .CM_catch(report, PT, type = "Total") # year x simulation
+  kept <- .CM_catch(report, PT, type = "Kept catch") # year x simulation
+  if (any(total - kept > 0)) {
+
+    df_kept <- apply(kept, 1, quantile, probs = c(0.025, 0.5, 0.975), na.rm = TRUE) %>%
+      reshape2::melt() %>%
+      mutate(Year = Var2 + year1 - 1) %>%
+      reshape2::dcast(list("Year", "Var1"), value.var = "value") %>%
+      mutate(Type = "Kept catch")
+
+    rel <- .CM_catch(report, PT, type = "Kept catch") # year x simulation
+    df_rel <- apply(rel, 1, quantile, probs = c(0.025, 0.5, 0.975), na.rm = TRUE) %>%
+      reshape2::melt() %>%
+      mutate(Year = Var2 + year1 - 1) %>%
+      reshape2::dcast(list("Year", "Var1"), value.var = "value") %>%
+      mutate(Type = "Dead releases")
+
+    g <- rbind(df_kept, df_rel) %>%
+      ggplot(aes(.data$Year, .data$`50%`, colour = .data$Type, fill = .data$Type)) +
+      geom_line() +
+      labs(x = "Calendar Year", y = "Catch", colour = NULL, fill = NULL) +
+      expand_limits(y = 0)
+    if (ci) g <- g + geom_ribbon(aes(ymin = .data$`2.5%`, ymax = .data$`97.5%`), alpha = 0.5)
+
+  } else {
+
+    df <- apply(kept, 1, quantile, probs = c(0.025, 0.5, 0.975), na.rm = TRUE) %>%
+      reshape2::melt() %>%
+      mutate(Year = Var2 + year1 - 1) %>%
+      reshape2::dcast(list("Year", "Var1"), value.var = "value")
+
+    g <- ggplot(df, aes(.data$Year, .data$`50%`)) +
+      geom_line() +
+      labs(x = "Calendar Year", y = "Catch") +
+      expand_limits(y = 0)
+    if (ci) g <- g + geom_ribbon(aes(ymin = .data$`2.5%`, ymax = .data$`97.5%`), fill = alpha("grey", 0.5))
+  }
+
+  g
+
+}
+
+.CM_catch <- function(report, PT = TRUE, year1 = 1, type = c("Total", "Kept catch", "Dead release")) {
+
+  type <- match.arg(type)
+  var <- switch(
+    type,
+    "Total" = "cyear",
+    "Kept catch" = "kyear",
+    "Dead release" = "dyear"
+  )
+  var <- paste0(var, ifelse(PT, "PT", "T"))
+  sapply(report, function(i) apply(i[[var]], 1, sum))
 }
 
 .CM_ts <- function(report, year1 = 1, ci = TRUE, var, ylab, xlab = "Year") {
@@ -1162,17 +1225,19 @@ CM_wto <- function(stanfit, year1 = 1, ci = TRUE) {
 #  )
 #}
 
-# Convert calendar year matrix to brood year matrix
+# Convert calendar year array to brood year array
 CY2BY <- function(x) {
-
-  nt <- nrow(x)
-  na <- ncol(x)
-
-  xbrood <- matrix(NA_real_, nt, na)
+  nt <- dim(x)[1]
+  na <- dim(x)[2]
+  xbrood <- array(NA_real_, dim(x))
   for (t in 1:nt) {
     for (a in 1:na) {
       if (t+a-1 <= nt) {
-        xbrood[t, a] <- x[t+a-1, a]
+        if (is.matrix(x)) {
+          xbrood[t, a] <- x[t+a-1, a]
+        } else {
+          xbrood[t, a] <- x[t+a-1, a, ]
+        }
       }
     }
   }
@@ -1229,8 +1294,16 @@ calc_AEQ <- function(report, index_AEQ = NULL) {
 
   ER_list <- lapply(report, function(i) {
     esc <- apply(i$escyear, 1:2, sum)
-    morts_PT <- apply(i$cyearPT, 1:2, sum)
-    morts_T <- apply(i$cyearT, 1:2, sum)
+    if (is.null(i$kyearPT)) { # There are no release dynamics
+      morts_PT <- apply(i$cyearPT, 1:2, sum)
+    } else {
+      morts_PT <- apply(i$kyearPT + i$dyearPT, 1:2, sum)
+    }
+    if (is.null(i$kyearT)) {
+      morts_T <- apply(i$cyearT, 1:2, sum)
+    } else {
+      morts_T <- apply(i$kyearT + id$dyearT, 1:2, sum)
+    }
 
     AEQ_PT <- calc_AEQ(i, index_AEQ = index_AEQ)[, , r] # Always by brood year
     AEQ_T <- array(1, dim(esc))
@@ -1355,15 +1428,22 @@ CM_CWT_ER <- function(report, brood = TRUE, type = c("PT", "T", "all"), year1 = 
   type <- match.arg(type)
 
   ER <- sapply(report, function(i) {
+    esc <- i$ecwt
+    if (is.null(i$kcwtPT)) {
+      morts_PT <- i$ccwtPT
+    } else {
+      morts_PT <- i$kcwtPT + i$dcwtPT
+    }
+    if (is.null(i$kcwtT)) {
+      morts_T <- i$ccwtT
+    } else {
+      morts_T <- i$kcwtT + i$dcwtT
+    }
 
     if (brood) {
-      esc <- i$ebrood
-      morts_PT <- i$cbroodPT
-      morts_T <- i$cbroodT
-    } else {
-      esc <- i$ecwt
-      morts_PT <- i$ccwtPT
-      morts_T <- i$ccwtT
+      esc <- CY2BY(esc)
+      morts_PT <- CY2BY(mort_PT)
+      morts_T <- CY2BY(morts_T)
     }
 
     AEQ_PT <- calc_AEQ(i)
@@ -1379,7 +1459,6 @@ CM_CWT_ER <- function(report, brood = TRUE, type = c("PT", "T", "all"), year1 = 
         for (a in 1:na) if (t-a+1>0) AEQ_PT2[t, a, ] <- AEQ_PT[t-a+1, a, ]
       }
     }
-
     denom <- apply(morts_PT * AEQ_PT2 + morts_T * AEQ_T + esc, c(1, 3), sum) # year x rs
 
     if (type == "PT") {

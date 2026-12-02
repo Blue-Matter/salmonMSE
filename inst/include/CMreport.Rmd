@@ -129,15 +129,15 @@ CM_covariate(d[["covariate"]], cov_names, year1, ylab = "M covariates (age 2+)")
 CM_CWTrel(d$cwtrelease, year1, rs_names)
 ```
 
-```{r fit-cwt-catpt, fig.cap="Observed coded wire tag preterminal catch at age (points with dotted lines) and posterior predicted values (medians and 95% prediction interval)."}
+```{r obs-cwt-catpt, fig.cap="Observed coded wire tag preterminal catch at age (points with dotted lines) and posterior predicted values (medians and 95% prediction interval)."}
 CM_fit_CWTcatch(report, d, PT = TRUE, year1, rs_names)
 ```
 
-```{r fit-cwt-catt, fig.cap="Observed coded wire tag terminal catch at age (points with dotted lines) and posterior predicted values (medians and 95% prediction interval)."}
+```{r obs-cwt-catt, fig.cap="Observed coded wire tag terminal catch at age (points with dotted lines) and posterior predicted values (medians and 95% prediction interval)."}
 CM_fit_CWTcatch(report, d, PT = FALSE, year1, rs_names)
 ```
 
-```{r fit-cwt-esc, fig.cap="Observed coded wire tag escapement at age (points with dotted lines) and posterior predicted values (medians and 95% prediction interval)."}
+```{r obs-cwt-esc, fig.cap="Observed coded wire tag escapement at age (points with dotted lines) and posterior predicted values (medians and 95% prediction interval)."}
 CM_fit_CWTesc(report, d, year1, rs_names)
 ```
 
@@ -145,6 +145,16 @@ CM_fit_CWTesc(report, d, year1, rs_names)
 if (d$n_r > 1) {
   CM_maturity(report, d, year1, rs_names = rs_names, annual = TRUE)
 }
+```
+
+### Fishery
+
+```{r rel-pt, fig.cap="Release rate in the preterminal fishery."}
+CM_data(d$releasePT, year, ylab = "Preterminal release rate", ylim = c(0, 1))
+```
+
+```{r rel-t, fig.cap="Release rate in the terminal fishery."}
+CM_data(d$releaseT, year, ylab = "Terminal release rate", ylim = c(0, 1))
 ```
 
 ## State variables {.tabset}
@@ -244,8 +254,12 @@ FPT <- sapply(report, getElement, "FPT")
 if (sum(FPT)) CM_vul(report, type = "vulPT")
 ```
 
-```{r FPT, fig.cap="Preterminal instantaneous fishing mortality (medians and 95% prediction interval)."}
+```{r FPT, fig.cap="Preterminal fishing effort (medians and 95% prediction interval)."}
 if (sum(FPT)) CM_F(report, PT = TRUE, year1)
+```
+
+```{r catchPT, fig.cap="Estimated preterminal catch (medians and 95% prediction interval)."}
+if (sum(FPT)) CM_catch(report, PT = TRUE, year1)
 ```
 
 ```{r CYER-PT, fig.cap="Return year preterminal exploitation rate at age (medians and 95% prediction interval)."}
@@ -277,8 +291,12 @@ FT <- sapply(report, getElement, "FT")
 if (sum(FT)) CM_vul(report, type = "vulT")
 ```
 
-```{r FT, fig.cap="Terminal instantaneous fishing mortality (medians and 95% prediction interval)."}
+```{r FT, fig.cap="Terminal fishing effort (medians and 95% prediction interval)."}
 if (sum(FT)) CM_F(report, PT = FALSE, year1)
+```
+
+```{r catchT, fig.cap="Estimated terminal catch (medians and 95% prediction interval)."}
+if (sum(FT)) CM_catch(report, PT = FALSE, year1)
 ```
 
 ```{r CYER-T, fig.cap="Return year terminal exploitation rate at age (medians and 95% prediction interval)."}

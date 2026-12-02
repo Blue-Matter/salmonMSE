@@ -12,6 +12,7 @@ export(CM_Njuv)
 export(CM_SRR)
 export(CM_Sgen)
 export(CM_Srep)
+export(CM_catch)
 export(CM_covariate)
 export(CM_esc)
 export(CM_fit_CWTcatch)
@@ -94,6 +95,7 @@ import(RTMB)
 import(ggplot2)
 importFrom(RTMBdist,dtruncnorm)
 importFrom(abind,abind)
+importFrom(cli,cli_progress_along)
 importFrom(dplyr,
   "%>%",
   bind_cols,

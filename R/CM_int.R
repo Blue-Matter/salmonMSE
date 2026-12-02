@@ -88,10 +88,11 @@ CM_int <- function(p, d) {
   # predicted cwt catches for year
   # predicted cwt spawners for the year
   survPT <- survT <- matrix(NA_real_, d$Ldyr, d$Nages)
-  cyearPT <- cyearT <- recr <- syear <- escyear <- array(NA_real_, c(d$Ldyr, d$Nages, 2))
-  ccwtPT <- ccwtT <- ecwt <- array(NA_real_, c(d$Ldyr, d$Nages, d$n_r))
+  cyearPT <- kyearPT <- dyearPT <- cyearT <- kyearT <- dyearT <-
+    recr <- syear <- escyear <- array(NA_real_, c(d$Ldyr, d$Nages, 2))
+  ccwtPT <- kcwtPT <- dcwtPT <- ccwtT <- kcwtT <- dcwtT <- recrcwt <- ecwt <- array(NA_real_, c(d$Ldyr, d$Nages, d$n_r))
 
-  spawners <- catchPT <- catchT <- egg <- megg <- logpredesc <- moplot <- FPT <- FT <- numeric(d$Ldyr)
+  spawners <- egg <- megg <- logpredesc <- moplot <- FPT <- FT <- numeric(d$Ldyr)
   matt <- array(0, c(d$Ldyr, d$Nages, d$n_r))
   matt[, d$Nages, ] <- 1
 
@@ -115,7 +116,7 @@ CM_int <- function(p, d) {
     N[2, 1, ] <- N[1, 1, ]
   }
 
-  # Initialize F
+  # Encounter rate
   FPT[] <- exp(p$log_FbasePT) * d$RelRegFPT * exp(p$log_fanomalyPT)
   FT[] <- exp(p$log_FbaseT) * d$RelRegFT * exp(p$log_fanomalyT)
 
@@ -142,24 +143,41 @@ CM_int <- function(p, d) {
       for (r in 2:d$n_r) matt[t, 2:(d$Nages-1), r] <- plogis(p$logit_matt[t, ] + p$matt_offset[, r-1])
     }
 
-    # set age-specific survival rates through fishing
-    survPT[t, ] <- exp(-vulPT * FPT[t])
-    survT[t, ] <- exp(-vulT * FT[t])
+    # predict age-specific survival rates through fishing
+    survPT[t, ] <- 1 - (1 - exp(-vulPT * FPT[t])) * (1 - d$releasePT[t] + d$releasePT[t] * d$deltaPT)
+    survT[t, ] <- 1 - (1 - exp(-vulT * FT[t])) * (1 - d$releaseT[t] + d$releaseT[t] * d$deltaT)
 
     # predict preterminal catch at age for the year
-    cyearPT[t, , ] <- N[t, , ] * (1 - survPT[t, ])
-    ccwtPT[t, , ] <- Ncwt[t, , ] * (1 - survPT[t, ])
+    cyearPT[t, , ] <- N[t, , ] * (1 - exp(-vulPT * FPT[t]))
+    ccwtPT[t, , ] <- Ncwt[t, , ] * (1 - exp(-vulPT * FPT[t]))
+
+    # predict kept catch
+    kyearPT[t, , ] <- cyearPT[t, , ] * (1 - d$releasePT[t])
+    kcwtPT[t, , ] <- ccwtPT[t, , ] * (1 - d$releasePT[t])
+
+    # predict dead releases
+    dyearPT[t, , ] <- cyearPT[t, , ] * d$releasePT[t] * d$deltaPT
+    dcwtPT[t, , ] <- ccwtPT[t, , ] * d$releasePT[t] * d$deltaPT
 
     # predict recruitment at age for the year
     recr[t, , ] <- N[t, , ] * survPT[t, ] * matt[t, , d$r_matt]
+    recrcwt[t, , ] <- Ncwt[t, , ] * survPT[t, ] * matt[t, , ]
 
     # predict terminal catch at age for the year
-    cyearT[t, , ] <- recr[t, , ] * (1 - survT[t, ])
-    ccwtT[t, , ] <- Ncwt[t, , ] * survPT[t, ] * matt[t, , ] * (1 - survT[t, ])
+    cyearT[t, , ] <- recr[t, , ] * (1 - exp(-vulT * FT[t]))
+    ccwtT[t, , ] <- recrcwt[t, , ] * (1 - exp(-vulT * FT[t]))
+
+    # predict kept catch
+    kyearT[t, , ] <- cyearT[t, , ] * (1 - d$releaseT[t])
+    kcwtT[t, , ] <- ccwtT[t, , ] * (1 - d$releaseT[t])
+
+    # predict dead releases
+    dyearT[t, , ] <- cyearT[t, , ] * d$releaseT[t] * d$deltaT
+    dcwtT[t, , ] <- ccwtT[t, , ] * d$releaseT[t] * d$deltaT
 
     # predict escapement at age for the year
     escyear[t, , ] <- recr[t, , ] * survT[t, ]
-    ecwt[t, , ] <- Ncwt[t, , ] * survPT[t, ] * matt[t, , ] * survT[t, ] * d$s_enroute_CWT
+    ecwt[t, , ] <- recrcwt[t, , ] * survT[t, ] * d$s_enroute_CWT
 
     # predict spawners at age for the year
     syear[t, , ] <- d$propwildspawn[t] * escyear[t, , ] * d$s_enroute
@@ -216,15 +234,12 @@ CM_int <- function(p, d) {
       N[t + d$lht, 1, 1] <- alpha * egg[t] * exp(-beta * egg[t]) * exp(-p[["wt"]][t])
     }
     N[t + d$lht, 1, 2] <- d$hatchsurv * d$hatchrelease[t+1]
-
-    # total spawners and escapement
-    spawners[t] <- sum(syear[t, , ])
-    logpredesc[t] <- log(sum(escyear[t, , ]) + tiny)
-
-    catchPT[t] <- sum(cyearPT[t, , ]) # add up total catch for the year
-    catchT[t] <- sum(cyearT[t, , ]) # add up total catch for the year
-    moplot[t] <- mo[t, 1] + moaddcwt # for plotting first year ocean M, including hatchery survival
   }
+
+  # total spawners and escapement
+  spawners[] <- apply(syear, 1, sum)
+  logpredesc[] <- log(apply(escyear, 1, sum) + tiny)
+  moplot[] <- mo[, 1] + moaddcwt # for plotting first year ocean M, including hatchery survival
 
   # Convert predicted cwt catches and escapement from calendar year to brood year for likelihoods
   # data are in brood year format
@@ -237,8 +252,8 @@ CM_int <- function(p, d) {
   for (t in 1:(d$Ldyr)) {
     for (a in 1:d$Nages) {
       if (t+a-1 <= d$Ldyr) {
-        cbroodPT[t, a, ] <- ccwtPT[t+a-1, a, ]/d$cwtExp + tiny
-        cbroodT[t, a, ] <- ccwtT[t+a-1, a, ]/d$cwtExp + tiny
+        cbroodPT[t, a, ] <- kcwtPT[t+a-1, a, ]/d$cwtExp + tiny
+        cbroodT[t, a, ] <- kcwtT[t+a-1, a, ]/d$cwtExp + tiny
         ebrood[t, a, ] <- ecwt[t+a-1, a, ]/d$cwtExp + tiny
       }
     }
@@ -362,17 +377,23 @@ CM_int <- function(p, d) {
   REPORT(survT)
   REPORT(cyearPT)
   REPORT(cyearT)
+  REPORT(kyearPT)
+  REPORT(kyearT)
+  REPORT(dyearPT)
+  REPORT(dyearT)
   REPORT(recr)
   REPORT(syear)
   REPORT(escyear)
   REPORT(ccwtPT)
   REPORT(ccwtT)
+  REPORT(kcwtPT)
+  REPORT(kcwtT)
+  REPORT(dcwtPT)
+  REPORT(dcwtT)
   REPORT(ecwt)
 
   REPORT(spawners)
   REPORT(logpredesc)
-  REPORT(catchPT)
-  REPORT(catchT)
   REPORT(egg)
   REPORT(megg)
   REPORT(mo)
@@ -539,27 +560,34 @@ check_CMdata <- function(data, verbose = FALSE) {
   FT <- sum(data$cwtcatT)
   if (!FPT && !FT) stop("No CWT catch found")
 
+  if (is.null(data$releasePT)) data$releasePT <- rep(0, data$Ldyr)
   if (FPT) {
     if (is.null(data$bvulPT) || length(data$bvulPT) != data$Nages) {
       stop("data$bvulPT should be a vector length Nages")
     }
     if (is.null(data$RelRegFPT)) data$RelRegFPT <- rep(1, data$Ldyr)
     if (length(data$RelRegFPT) != data$Ldyr) stop("data$RelRegFPT should be a vector length Ldyr")
+    if (length(data$releasePT) != data$Ldyr) stop("data$releasePT should be a vector length Ldyr")
   } else {
     data$bvulPT <- rep(0, data$Nages)
     data$RelRegFPT <- rep(0, data$Ldyr)
   }
 
+  if (is.null(data$releaseT)) data$releaseT <- rep(0, data$Ldyr)
   if (FT) {
     if (is.null(data$bvulT) || length(data$bvulT) != data$Nages) {
       stop("data$bvulT should be a vector length Nages")
     }
     if (is.null(data$RelRegFT)) data$RelRegFT <- rep(1, data$Ldyr)
     if (length(data$RelRegFT) != data$Ldyr) stop("data$RelRegFT should be a vector length Ldyr")
+    if (length(data$releaseT) != data$Ldyr) stop("data$releaseT should be a vector length Ldyr")
   } else {
     data$bvulT <- rep(0, data$Nages)
     data$RelRegFT <- rep(0, data$Ldyr)
   }
+
+  if (is.null(data$deltaPT)) data$deltaPT <- 1
+  if (is.null(data$deltaT)) data$deltaT <- 1
 
   if (is.null(data$bmatt) || length(data$bmatt) != data$Nages) {
     stop("data$bmatt should be a vector length Nages")
@@ -757,6 +785,7 @@ make_bounds <- function(par_names, data, lower = list(), upper = list()) {
 #' @param sims Optional integer vector for subset of MCMC iterations
 #' @returns
 #' - `get_report()` returns the list of state variables by individual MCMC samples
+#' @importFrom cli cli_progress_along
 #' @export
 get_report <- function(stanfit, sims, inc_warmup = FALSE) {
   if (!requireNamespace("rstan", quietly = TRUE)) stop("rstan package is needed.")
@@ -781,7 +810,7 @@ get_report <- function(stanfit, sims, inc_warmup = FALSE) {
     assign("data", dnew, envir = env_func)
   }
 
-  report <- lapply(1:length(sims), function(i) {
+  report <- lapply(cli::cli_progress_along(sims, name = "Generating report", total = length(sims)), function(i) {
     par_x <- lapply(pars_samp, function(x) {
       if (is.matrix(x)) x[i, ] else x[i]
     })
