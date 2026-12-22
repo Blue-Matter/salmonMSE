@@ -194,7 +194,7 @@ catch_func <- function(NO, HO, type = c("u", "catch"), U, K, V, ForeErr = 1, Imp
   DD_AEQ_HO[] <- DD_HO * AEQ_HO
 
   DK_AEQ_NO[] <- DK_NO * AEQ_NO
-  DK_AEQ_HO[] <- DK_NO * AEQ_NO
+  DK_AEQ_HO[] <- DK_HO * AEQ_HO
 
   output <- list(
     K_NO = K_NO,

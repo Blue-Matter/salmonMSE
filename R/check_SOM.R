@@ -315,6 +315,9 @@ check_SOM <- function(SOM, silent = FALSE) {
         warning("Need hatchery fitness_variance parameter for PNI calculation (no hatchery, presence of external strays). Using default of 100.")
       }
 
+      if (length(Hatchery@heritability) == 1) {
+        Hatchery@heritability <- rep(Hatchery@heritability, nsim)
+      }
       Hatchery <- check_numeric(Hatchery, "heritability", size = nsim, default = rep(0.5, nsim))
       Hatchery <- check_numeric(Hatchery, "phenotype_variance", default = 10)
       Hatchery <- check_numeric(Hatchery, "fitness_variance", default = 100)
@@ -379,7 +382,7 @@ check_SOM <- function(SOM, silent = FALSE) {
           Harvest <- check_numeric(Harvest, "u_terminal", default = 0)
         } else if (is.function(Harvest@u_terminal)) {
           if (length(Harvest@ForeErr_T) <= 1) {
-            Harvest <- check_numeric(Harvest, "ForeErr_T", default = 0)
+            Harvest <- check_numeric(Harvest, "ForeErr_T", default = 1)
           } else {
             Harvest <- check_array(Harvest, "ForeErr_T", c(nsim, proyears))
           }

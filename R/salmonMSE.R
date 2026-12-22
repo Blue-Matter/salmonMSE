@@ -459,12 +459,16 @@ ProjectSOM <- function(SOM, sims, check = FALSE) {
       Escapement_NOS[, , , y, ] <- Return_NOS[, , , y, ] - KT_NOS[, , , y, ] - DDT_NOS[, , , y, ]
       Escapement_HOS[, , , y, ] <- Return_HOS[, , , y, ] - KT_HOS[, , , y, ] - DDT_HOS[, , , y, ]
     } else {
-      Escapement_NOS[, , nage, 1, ] <- sapply(1:ns, function(s) SOM@Historical[[s]]@InitEsc_NOS[sims]/n_g) %>% t()
-      Escapement_HOS[, , nage, 1, ] <- sapply(1:ns, function(s) SOM@Historical[[s]]@InitEsc_HOS[sims]/n_r) %>% t()
+      Escapement_NOS[, , nage, 1, ] <- sapply2(1:ns, function(s) outer(SOM@Historical[[s]]@InitEsc_NOS[sims], 1/n_g)) %>%
+        aperm(c(1, 3, 2))
+      Escapement_HOS[, , nage, 1, ] <- sapply2(1:ns, function(s) outer(SOM@Historical[[s]]@InitEsc_HOS[sims], 1/n_r)) %>%
+        aperm(c(1, 3, 2))
 
       Njuv_NOS[, , , 1, ] <- Njuv_HOS[, , , 1, ] <-
         KPT_NOS[, , , 1, ] <- DPT_NOS[, , , 1, ] <- DDPT_NOS[, , , 1, ] <-
         KPT_HOS[, , , 1, ] <- DPT_HOS[, , , 1, ] <- DDPT_HOS[, , , 1, ] <-
+        KPT_AEQ_NOS[, , , 1, ] <- DPT_AEQ_NOS[, , , 1, ] <-
+        KPT_AEQ_HOS[, , , 1, ] <- DPT_AEQ_HOS[, , , 1, ] <-
         UPT_NOS[, , 1] <- ExPT_NOS[, , 1] <- UPT_HOS[, , 1] <- ExPT_HOS[, , 1] <-
         Return_NOS[, , , 1, ] <- Return_HOS[, , , 1, ] <-
         KT_NOS[, , , 1, ] <- DT_NOS[, , , 1, ] <- DDT_NOS[, , , 1, ] <-
@@ -609,7 +613,7 @@ ProjectSOM <- function(SOM, sims, check = FALSE) {
           })
           Mjuv_loss_HOS[, , a, y, ] <- local({
             .M <- array(Mjuv_HOS[, , a, y, ], c(nsim, ns, n_r))
-            surv_fitness <- exp(-.M) * array(fitness_loss[, , t, 1, 3], c(nsim, ns, n_r))
+            surv_fitness <- exp(-.M) * array(fitness_loss[, , t, 2, 3], c(nsim, ns, n_r))
             .M[.M > .Machine$double.eps] <- -log(surv_fitness[.M > .Machine$double.eps])
             .M
           })
@@ -647,7 +651,7 @@ ProjectSOM <- function(SOM, sims, check = FALSE) {
 
       } else if (!any_NOB && any_HOS) { # One-way gene flow: no NOB but has HOS
 
-        h2 <- fitness_args[[s]]$heritability
+        h2 <- fitness_args[[s]]$heritability[sims]
         fitness_variance <- fitness_args[[s]]$fitness_variance
         if (!is.null(h2) && !is.null(fitness_variance)) {
           .PNI[] <- h2/(h2 + (1 - h2 + fitness_variance) * pHOS_effective[, s, ])
@@ -672,7 +676,7 @@ ProjectSOM <- function(SOM, sims, check = FALSE) {
     nstocks = ns,
     Snames = sapply(1:ns, function(s) if (length(SOM@Bio[[s]]@Name)) SOM@Bio[[s]]@Name else paste("Population", s)),
     Egg_NOS = apply(Egg_NOS, c(1, 2, 4), sum),
-    Egg_HOS = apply(Egg_NOS, c(1, 2, 4), sum),
+    Egg_HOS = apply(Egg_HOS, c(1, 2, 4), sum),
     Fry_NOS = apply(Fry_NOS, 1:3, sum),
     Fry_HOS = apply(Fry_HOS, 1:3, sum),
     Smolt_NOS = apply(Smolt_NOS, 1:3, sum),
