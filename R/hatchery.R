@@ -136,7 +136,7 @@ calc_broodtake <- function(NO, HO, stray, brood_import, ptarget_NOB, pmax_NOB,
 #' @returns
 #' Named list:
 #' - NOS `[nage, n_g]` natural-origin spawners
-#' - HOS `[nage, n_r]` hatchery-origin spawners
+#' - HOS `[nage, n_r]` hatchery-origin spawners, local fish and includes strays in `HOS_stray`
 #' - HOS_stray `[nage, n_r]` spawners that are strays
 #' - NO_remove `[nage, n_g]` natural-origin fish removed before spawning
 #' - HO_remove `[nage, n_r]` hatchery-origin fish removed before spawning
@@ -410,7 +410,7 @@ calc_release <- function(egg_target, s_yearling, s_subyearling, p_yearling, p_su
         egg_target = egg_target, s_yearling = s_yearling, s_subyearling = s_subyearling, p_yearling = sum(p_yearling)
       )
       ans <- .release_func(
-        p_yearling = opt$root, egg_target = egg_target, s_yearling = s_yearling, s_subyearling = s_subyearling, opt = FALSE
+        p_egg_yearling = opt$root, egg_target = egg_target, s_yearling = s_yearling, s_subyearling = s_subyearling, opt = FALSE
       )
     }
 

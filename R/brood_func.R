@@ -169,8 +169,8 @@ brood_func <- function(Nage_NOS, Nage_HOS, stray_external, m, m_stray, s_enroute
   # Spawners arriving at spawning grounds and in-river removals after broodtake
   spawners <- calc_spawners(
     broodtake, Nage_NOS_enroute, Nage_HOS_enroute, stray_external_enroute,
-    ifelse(custom_brood_rule, NA, hatchery_args$phatchery),
-    hatchery_args$pIRC_HOS, hatchery_args$pIRC_NOS, hatchery_args$m
+    if (custom_brood_rule || is.null(hatchery_args$phatchery)) NA else hatchery_args$phatchery,
+    hatchery_args$pIRC_HOS, hatchery_args$pIRC_NOS, m
   )
 
   output <- list(
@@ -211,7 +211,7 @@ nextgen_SRR_func <- function(Brood_Calcs, fec, p_female,
                              zbar_brood, SRRpars, p_LHG) {
 
   NOS <- Brood_Calcs$spawners$NOS
-  HOS <- Brood_Calcs$spawners$HOS + Brood_Calcs$spawners$HOS_stray
+  HOS <- Brood_Calcs$spawners$HOS # Includes strays
   if (!is.null(hatchery_args$gamma)) {
     HOS_effective <- HOS * hatchery_args$gamma
   } else {
@@ -335,29 +335,30 @@ nextgen_habitat_func <- function(Brood_Calcs, Habitat, fec, p_female,
                                  zbar_brood, p_LHG) {
 
   NOS_init <- Brood_Calcs$spawners$NOS
-  HOS_init <- Brood_Calcs$spawners$HOS
+  HOS_init <- Brood_Calcs$spawners$HOS # Includes strays
   HOS_stray_init <- Brood_Calcs$spawners$HOS_stray
 
   #### Pre-spawn mortality ----
   # By parental life cycle group x age
   NOS <- calc_SRR(
-    NOS_init, sum(NOS_init, HOS_init, HOS_stray_init),
+    NOS_init, sum(NOS_init, HOS_init),
     p = Habitat@prespawn_prod, capacity = Habitat@prespawn_capacity,
     type = Habitat@prespawn_rel
   )
 
   # By parental release strategy x age
-  HOS_ <- calc_SRR(
-    HOS_init, sum(NOS_init, HOS_init, HOS_stray_init),
+  HOS <- calc_SRR(
+    HOS_init, sum(NOS_init, HOS_init),
     p = Habitat@prespawn_prod, capacity = Habitat@prespawn_capacity,
     type = Habitat@prespawn_rel
   )
+
+  # Only for reporting
   HOS_stray <- calc_SRR(
-    HOS_stray_init, sum(NOS_init, HOS_init, HOS_stray_init),
+    HOS_stray_init, sum(NOS_init, HOS_init),
     p = Habitat@prespawn_prod, capacity = Habitat@prespawn_capacity,
     type = Habitat@prespawn_rel
   )
-  HOS <- HOS_ + HOS_stray
   if (!is.null(hatchery_args$gamma)) {
     HOS_effective <- HOS * hatchery_args$gamma
   } else {

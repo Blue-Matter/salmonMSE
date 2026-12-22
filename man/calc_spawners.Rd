@@ -28,7 +28,7 @@ obtain HOB on the way to spawning ground.}
 Named list:
 \itemize{
 \item NOS \verb{[nage, n_g]} natural-origin spawners
-\item HOS \verb{[nage, n_r]} hatchery-origin spawners
+\item HOS \verb{[nage, n_r]} hatchery-origin spawners, local fish and includes strays in \code{HOS_stray}
 \item HOS_stray \verb{[nage, n_r]} spawners that are strays
 \item NO_remove \verb{[nage, n_g]} natural-origin fish removed before spawning
 \item HO_remove \verb{[nage, n_r]} hatchery-origin fish removed before spawning
