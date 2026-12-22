@@ -48,7 +48,7 @@
 #'  imperfect implementation of weir removal. Default is zero. This slot can take a function that returns the proportion (p) based on hatchery-origin and natural-origin abundance (after brood removal), thus
 #'  allowing for bespoke rules for in-river harvest. The function should be of the form: `function(NO, HO, m) {return(p)}`.
 #' @slot pIRC_NOS Numeric or function. The target proportion of the natural origin fish to be removed from the spawning grounds, for example, through an in-river fishery.
-#'  The proportion of natural fish removed is adjusted by the mark rate, i.e., `p = premove_NOS * (1-m)`.
+#'  The proportion of natural fish removed is adjusted by the mark rate, i.e., `p = pIRC_NOS * (1-m)`.
 #'  Default is zero. This slot can take a function that returns the proportion (p) based on hatchery-origin and natural-origin abundance (after brood removal), thus
 #'  allowing for bespoke rules for in-river harvest. The function should be of the form: `function(NO, HO, m) {return(p)}`.
 #' @slot fec_brood Vector length `maxage` or an array with dimension `[nsim, maxage, proyears]`. The fecundity schedule of broodtake to calculate the total egg production for the hatchery. If missing, uses `Bio@fec`.

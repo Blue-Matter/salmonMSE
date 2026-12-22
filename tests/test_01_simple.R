@@ -9,14 +9,15 @@ test_that("Simple SMSE", {
 })
 
 test_that("Simple SMSE with MSF", {
-  u_terminal <- SMSE_MSF@Misc$SOM@Harvest[[1]]@u_terminal
+  SOM <- check_SOM(SMSE_MSF@Misc$SOM)
+  u_terminal <- SOM@Harvest[[1]]@u_terminal
 
   expect_s4_class(SMSE_MSF, "SMSE")
   expect_lt(max(SMSE_MSF@KT_NOS), 1e-8)  # No natural origin retained catch
   expect_true(round(max(SMSE_MSF@ExT_HOS), 3) == u_terminal)  # HO ex. rate = Harvest rate because m = 1
 
-  m <- SMSE_MSF@Misc$SOM@Hatchery[[1]]@m
-  delta <- SMSE_MSF@Misc$SOM@Harvest[[1]]@release_mort[2]
+  m <- SOM@Hatchery[[1]]@m
+  delta <- SOM@Harvest[[1]]@release_mort[2]
 
   F_kept <- -log(1 - max(SMSE_MSF@ExT_HOS))
   E <- F_kept/m
@@ -36,7 +37,7 @@ test_that("Stochastic SMSE", {
 
 test_that("Stochastic SMSE: P[PNI > 0.8] = 0.13?", {
   expect_true({
-    PNI_LT <- SMSE_stochastic@PNI[, 1, 48]
+    PNI_LT <- SMSE_stochastic@PNI[, 1, 49]
     mean(PNI_LT >= 0.8) == 0.13
   })
 })

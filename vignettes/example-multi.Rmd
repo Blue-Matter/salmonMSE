@@ -199,13 +199,18 @@ out <- salmonMSE(SOM, silent = TRUE)
 
 We can see that the second population (with no hatchery production) rapidly transitions from a natural system to a hatchery-dominated system due to strays from the first population. The population equilibriates after 4 generations:
 
-```{r eval = FALSE}
+```{r}
 plot_spawners(out, s = 2, prop = TRUE)
 ```
-The reduction in wild spawners are exclusively from strays as no hatchery-origin juveniles are present in the second population:
+
+The reduction in wild spawners are exclusively from strays as no releases or hatchery-origin juveniles are present in the second population:
 
 ```{r}
-max(out@Njuv_HOS[, 2, , ])
+max(out@Rel[, 2, ], na.rm = TRUE) # Hatchery releases in population 2
+```
+
+```{r}
+max(out@Njuv_HOS[, 2, , ]) # Hatchery-origin juveniles in population 2
 ```
 
 # Case study 2: Mixed-stock fishery

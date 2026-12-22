@@ -225,11 +225,11 @@ check_SOM <- function(SOM, silent = FALSE) {
     Hatchery <- check_numeric(Hatchery, "gamma", default = 1)
 
     if (length(Hatchery@premove_HOS) && !length(Hatchery@pIRC_HOS)) {
-      message("Slot Hatchery@premove_HOS is deprecated in favor of Hatchery@pIRC_HOS")
+      if (!silent) message("Slot Hatchery@premove_HOS is deprecated in favor of Hatchery@pIRC_HOS")
       Hatchery@pIRC_HOS <- Hatchery@premove_HOS
     }
     if (length(Hatchery@premove_NOS) && !length(Hatchery@pIRC_NOS)) {
-      message("Slot Hatchery@premove_NOS is deprecated in favor of Hatchery@pIRC_NOS")
+      if (!silent) message("Slot Hatchery@premove_NOS is deprecated in favor of Hatchery@pIRC_NOS")
       Hatchery@pIRC_NOS <- Hatchery@premove_NOS
     }
 

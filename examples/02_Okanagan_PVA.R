@@ -88,7 +88,7 @@ Hatchery_500k <- new(
   pmax_NOB = 0,
   ptarget_NOB = 0,
   phatchery = 0,
-  premove_HOS = 0,
+  pIRC_HOS = 0,
   fec_brood = Bio@fec,
   fitness_type = c("none", "none")
 )

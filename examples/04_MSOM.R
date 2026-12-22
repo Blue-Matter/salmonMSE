@@ -37,7 +37,7 @@ Hatchery <- lapply(1:ns, function(s) {
     pmax_NOB = 0.7,
     ptarget_NOB = 0.51,
     phatchery = ifelse(s == 1, 0.8, 0),
-    premove_HOS = 0,
+    pIRC_HOS = 0,
     theta = c(100, 80),
     rel_loss = c(0.5, 0.4, 0.1),
     fec_brood = c(0, 0, 5040),
@@ -100,14 +100,14 @@ report(out, dir = "examples/reports", filename = "MSOM")
 
 if (FALSE) {
 
-  png("man/figures/multipop_spawners.png", height = 3.5, width = 4.5, units = "in", res = 400)
-  par(mar = c(5, 4, 1, 1))
+  #png("man/figures/multipop_spawners.png", height = 3.5, width = 4.5, units = "in", res = 400)
+  #par(mar = c(5, 4, 1, 1))
   plot_spawners(out, s = 2, prop = TRUE) # Spawner composition
-  dev.off()
+  #dev.off()
 
-  # As of June 26, 2025
-  max(out@p_wild[, 2, 49], na.rm = TRUE) %>% round(3) # 0.009
-  max(out@p_wild[, 1, 49], na.rm = TRUE) %>% round(3) # 0.591
+  # As of December 22, 2026
+  max(out@p_wild[, 2, 49], na.rm = TRUE) %>% round(3) # 0.007
+  max(out@p_wild[, 1, 49], na.rm = TRUE) %>% round(3) # 0.667
 
   # No hatchery-origin juveniles in the second population
   out@Njuv_HOS[, 2, , ] |> max()

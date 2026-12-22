@@ -7,6 +7,8 @@ Design <- expand.grid(
 
 wrapper <- function(x, Design) {
 
+  require(salmonMSE)
+
   SAR <- 0.01
   nsim <- 100
 
@@ -42,7 +44,7 @@ wrapper <- function(x, Design) {
     pmax_NOB = 1,
     ptarget_NOB = 0.75,
     phatchery = 0.8,
-    premove_HOS = 0,
+    pIRC_HOS = 0,
     theta = c(100, 80),
     rel_loss = c(0.5, 0.4, 0.1),
     fec_brood = c(0, 0, 5040),
@@ -87,15 +89,16 @@ wrapper <- function(x, Design) {
   return(SMSE)
 }
 
-library(snowfall)
-sfInit(parallel = TRUE, cpus = min(0.5 * parallel::detectCores(), nrow(Design)))
-sfLibrary(salmonMSE)
-sfExport("Design")
+ncores <- min(0.5 * parallel::detectCores(), nrow(Design))
+cl <- parallel::makeCluster(min(0.5 * parallel::detectCores(), nrow(Design)))
+parallel::clusterExport(cl, "Design")
 
-SMSE_list <- sfLapply(1:nrow(Design), wrapper, Design = Design)
+SMSE_list <- parallel::parLapplyLB(cl, 1:nrow(Design), wrapper, Design = Design)
+
 
 saveRDS(SMSE_list, file = "examples/SMSE/SMSE_list.rds")
-sfStop()
+parallel::stopCluster(cl)
+
 
 if (FALSE) {
 
