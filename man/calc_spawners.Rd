@@ -4,7 +4,7 @@
 \alias{calc_spawners}
 \title{Calculate spawners after broodtake}
 \usage{
-calc_spawners(broodtake, NO, HO, stray, phatchery, premove_HOS, premove_NOS, m)
+calc_spawners(broodtake, NO, HO, stray, phatchery, pIRC_HOS, pIRC_NOS, m)
 }
 \arguments{
 \item{broodtake}{List, returned by \code{\link[=calc_broodtake]{calc_broodtake()}}}
@@ -18,9 +18,9 @@ calc_spawners(broodtake, NO, HO, stray, phatchery, premove_HOS, premove_NOS, m)
 \item{phatchery}{Numeric, proportion of \code{HO} that return to hatchery instead of the spawning ground. HOB is taken from this subset. Set to \code{NA} to
 obtain HOB on the way to spawning ground.}
 
-\item{premove_HOS}{Numeric, proportion of HO fish to remove (after brood). Can also be a function}
+\item{pIRC_HOS}{Numeric, proportion of in-river HO fish to remove (after brood). Can also be a function}
 
-\item{premove_NOS}{Numeric, proportion of NO fish to remove (after brood). Can also be a function}
+\item{pIRC_NOS}{Numeric, proportion of in-river NO fish to remove (after brood). Can also be a function}
 
 \item{m}{Numeric, mark rate}
 }

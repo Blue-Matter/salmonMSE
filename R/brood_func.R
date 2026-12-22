@@ -170,7 +170,7 @@ brood_func <- function(Nage_NOS, Nage_HOS, stray_external, m, m_stray, s_enroute
   spawners <- calc_spawners(
     broodtake, Nage_NOS_enroute, Nage_HOS_enroute, stray_external_enroute,
     ifelse(custom_brood_rule, NA, hatchery_args$phatchery),
-    hatchery_args$premove_HOS, hatchery_args$premove_NOS, hatchery_args$m
+    hatchery_args$pIRC_HOS, hatchery_args$pIRC_NOS, hatchery_args$m
   )
 
   output <- list(

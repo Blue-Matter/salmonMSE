@@ -221,6 +221,25 @@ check_SOM <- function(SOM, silent = FALSE) {
 
     has_strays <- any(SOM@stray[-s, s] > 0) || sum(Hatchery@stray_external)
 
+    Hatchery <- check_numeric(Hatchery, "m", default = 0)
+    Hatchery <- check_numeric(Hatchery, "gamma", default = 1)
+
+    if (length(Hatchery@premove_HOS) && !length(Hatchery@pIRC_HOS)) {
+      message("Slot Hatchery@premove_HOS is deprecated in favor of Hatchery@pIRC_HOS")
+      Hatchery@pIRC_HOS <- Hatchery@premove_HOS
+    }
+    if (length(Hatchery@premove_NOS) && !length(Hatchery@pIRC_NOS)) {
+      message("Slot Hatchery@premove_NOS is deprecated in favor of Hatchery@pIRC_NOS")
+      Hatchery@pIRC_NOS <- Hatchery@premove_NOS
+    }
+
+    if (!is.function(Hatchery@pIRC_HOS) && is.numeric(Hatchery@pIRC_HOS)) {
+      Hatchery <- check_numeric(Hatchery, "pIRC_HOS", default = 0)
+    }
+    if (!is.function(Hatchery@pIRC_NOS) && is.numeric(Hatchery@pIRC_NOS)) {
+      Hatchery <- check_numeric(Hatchery, "pIRC_NOS", default = 0)
+    }
+
     if (do_hatchery || has_strays) {
       Hatchery <- check_numeric(Hatchery, "s_prespawn", default = 1)
       Hatchery <- check_numeric(Hatchery, "s_egg_smolt", default = 1)
@@ -259,13 +278,6 @@ check_SOM <- function(SOM, silent = FALSE) {
 
       Hatchery <- check_numeric(Hatchery, "phatchery", default = NA)
 
-      if (!is.function(Hatchery@premove_HOS) && is.numeric(Hatchery@premove_HOS)) {
-        Hatchery <- check_numeric(Hatchery, "premove_HOS", default = 0)
-      }
-      if (!is.function(Hatchery@premove_NOS) && is.numeric(Hatchery@premove_NOS)) {
-        Hatchery <- check_numeric(Hatchery, "premove_NOS", default = 0)
-      }
-
       Hatchery <- check_numeric(Hatchery, "fitness_type", size = 2, default = rep("none", 2))
       if (any(Hatchery@fitness_type == "Ford")) {
         Hatchery <- check_numeric(Hatchery, "theta", size = 2)
@@ -288,23 +300,27 @@ check_SOM <- function(SOM, silent = FALSE) {
         Hatchery <- check_numeric(Hatchery, "heritability", size = nsim, default = rep(0.5, nsim))
         Hatchery <- check_numeric(Hatchery, "fitness_floor", default = 0.5)
       }
-    } else {
-      Hatchery <- check_numeric(Hatchery, "m", default = 0)
-      Hatchery <- check_numeric(Hatchery, "premove_HOS", default = 0)
-      Hatchery <- check_numeric(Hatchery, "premove_NOS", default = 0)
-      Hatchery <- check_numeric(Hatchery, "gamma", default = 1)
     }
 
     ### Check for PNI_wild calculation ----
     if (!do_hatchery && sum(Hatchery@stray_external)) {
       if (!length(Hatchery@heritability)) {
-        stop("Need hatchery heritability parameter for PNI calculation (no hatchery, presence of external strays)")
+        warning("Need hatchery heritability parameter for PNI calculation (no hatchery, presence of external strays). Using default of 0.5.")
       }
       if (!length(Hatchery@phenotype_variance)) {
-        stop("Need hatchery phenotype_variance parameter for PNI calculation (no hatchery, presence of external strays)")
+        warning("Need hatchery phenotype_variance parameter for PNI calculation (no hatchery, presence of external strays). Using default of 10.")
+
       }
       if (!length(Hatchery@fitness_variance)) {
-        stop("Need hatchery fitness_variance parameter for PNI calculation (no hatchery, presence of external strays)")
+        warning("Need hatchery fitness_variance parameter for PNI calculation (no hatchery, presence of external strays). Using default of 100.")
+      }
+
+      Hatchery <- check_numeric(Hatchery, "heritability", size = nsim, default = rep(0.5, nsim))
+      Hatchery <- check_numeric(Hatchery, "phenotype_variance", default = 10)
+      Hatchery <- check_numeric(Hatchery, "fitness_variance", default = 100)
+
+      if (!any(Hatchery@fitness_type == "Ford")) {
+        warning("PNI will be NA for population ", s, " (external strays are present, but there is no hatchery and no Ford fitness model)", call. = FALSE)
       }
     }
 
@@ -729,7 +745,7 @@ define_hatchery_args <- function(SOM) {
 
     output <- list(
       egg_target = egg_target,
-      premove_NOS = Hatchery@premove_NOS
+      pIRC_NOS = Hatchery@pIRC_NOS
     )
 
     has_strays <- any(SOM@stray[-s, s] > 0) || sum(Hatchery@stray_external)
@@ -759,7 +775,7 @@ define_hatchery_args <- function(SOM) {
         yearling_DD = Hatchery@yearling_DD,
         subyearling_DD = Hatchery@subyearling_DD,
 
-        premove_HOS = Hatchery@premove_HOS,
+        pIRC_HOS = Hatchery@pIRC_HOS,
         gamma = Hatchery@gamma
       )
 
@@ -768,7 +784,7 @@ define_hatchery_args <- function(SOM) {
     } else if (has_strays) {
 
       output_with_strays <- list(
-        premove_HOS = Hatchery@premove_HOS,
+        pIRC_HOS = Hatchery@pIRC_HOS,
         gamma = Hatchery@gamma
       )
       output <- c(output, output_with_strays)

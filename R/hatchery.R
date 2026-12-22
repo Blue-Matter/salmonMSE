@@ -130,8 +130,8 @@ calc_broodtake <- function(NO, HO, stray, brood_import, ptarget_NOB, pmax_NOB,
 #' @param stray Matrix `[nage, n_r]`, hatchery-origin strays in-river return
 #' @param phatchery Numeric, proportion of `HO` that return to hatchery instead of the spawning ground. HOB is taken from this subset. Set to `NA` to
 #' obtain HOB on the way to spawning ground.
-#' @param premove_HOS Numeric, proportion of HO fish to remove (after brood). Can also be a function
-#' @param premove_NOS Numeric, proportion of NO fish to remove (after brood). Can also be a function
+#' @param pIRC_HOS Numeric, proportion of in-river HO fish to remove (after brood). Can also be a function
+#' @param pIRC_NOS Numeric, proportion of in-river NO fish to remove (after brood). Can also be a function
 #' @param m Numeric, mark rate
 #' @returns
 #' Named list:
@@ -141,9 +141,9 @@ calc_broodtake <- function(NO, HO, stray, brood_import, ptarget_NOB, pmax_NOB,
 #' - NO_remove `[nage, n_g]` natural-origin fish removed before spawning
 #' - HO_remove `[nage, n_r]` hatchery-origin fish removed before spawning
 #' @keywords internal
-calc_spawners <- function(broodtake, NO, HO, stray, phatchery, premove_HOS, premove_NOS, m) {
-  if (is.null(premove_HOS)) premove_HOS <- 0
-  if (is.null(premove_NOS)) premove_NOS <- 0
+calc_spawners <- function(broodtake, NO, HO, stray, phatchery, pIRC_HOS, pIRC_NOS, m) {
+  if (is.null(pIRC_HOS)) pIRC_HOS <- 0
+  if (is.null(pIRC_NOS)) pIRC_NOS <- 0
   if (is.null(m)) m <- 0
 
   spawners <- list()
@@ -151,7 +151,7 @@ calc_spawners <- function(broodtake, NO, HO, stray, phatchery, premove_HOS, prem
   NO_after_brood <- NO - broodtake$NOB
 
   if (sum(stray)) {
-    spawners$HOS_stray <- stray - broodtake$HOB_stray # Assume unmarked so not subject to premove_HOS!
+    spawners$HOS_stray <- stray - broodtake$HOB_stray # Assume unmarked so not subject to pIRC_HOS!
   } else {
     spawners$HOS_stray <- array(0, dim(HO))
   }
@@ -162,12 +162,12 @@ calc_spawners <- function(broodtake, NO, HO, stray, phatchery, premove_HOS, prem
     } else {
       HO_after_brood <- HO * (1 - phatchery)
     }
-    if (is.function(premove_HOS)) {
-      pHO <- premove_HOS(NO_after_brood, HO_after_brood, m)
-    } else if (is.numeric(premove_HOS)) {
-      pHO <- premove_HOS * m
+    if (is.function(pIRC_HOS)) {
+      pHO <- pIRC_HOS(NO_after_brood, HO_after_brood, m)
+    } else if (is.numeric(pIRC_HOS)) {
+      pHO <- pIRC_HOS * m
     } else {
-      stop("Error with premove_HOS")
+      stop("Error with pIRC_HOS")
     }
     HOS_local <- HO_after_brood * (1 - pHO)
     spawners$HO_remove <- HO_after_brood * pHO
@@ -178,12 +178,12 @@ calc_spawners <- function(broodtake, NO, HO, stray, phatchery, premove_HOS, prem
 
   if (sum(NO)) {
 
-    if (is.function(premove_NOS)) {
-      pNO <- premove_NOS(NO_after_brood, HO_after_brood, m)
-    } else if (is.numeric(premove_NOS)) {
-      pNO <- premove_NOS * (1 - m)
+    if (is.function(pIRC_NOS)) {
+      pNO <- pIRC_NOS(NO_after_brood, HO_after_brood, m)
+    } else if (is.numeric(pIRC_NOS)) {
+      pNO <- pIRC_NOS * (1 - m)
     } else {
-      stop("Error with premove_NOS")
+      stop("Error with pIRC_NOS")
     }
 
     spawners$NOS <- NO_after_brood * (1 - pNO)

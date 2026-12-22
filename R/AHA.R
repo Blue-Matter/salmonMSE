@@ -157,7 +157,7 @@ AHA <- function(SOM, ngen = 100, silent = FALSE) {
     surv_adult_return_of_yearling = SAR_HOS[x],
     surv_adult_return_of_subyearling = SAR_HOS[x],
     RRS_HOS = Hatchery@gamma,
-    p_weir_efficiency = Hatchery@premove_HOS,
+    p_weir_efficiency = Hatchery@pIRC_HOS,
     p_return_hatchery = Hatchery@phatchery,
     n_release_yearling = sum(Hatchery@n_yearling),
     n_release_subyearling = sum(Hatchery@n_subyearling),

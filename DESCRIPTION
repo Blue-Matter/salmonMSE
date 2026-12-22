@@ -4,7 +4,7 @@ Version: 3.1.0
 Authors@R: 
     person("Quang", "Huynh", , "quang@bluematterscience.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-7835-4376"))
-Date: 2026-11-09
+Date: 2026-12-22
 Maintainer: Quang Huynh <quang@bluematterscience.com>
 Description: Simulation tools to evaluate the long-term effects of salmon management strategies, including a combination of habitat, harvest, and
   habitat actions. The stochastic age-structured operating model accommodates complex life histories, including freshwater survival across 
@@ -21,4 +21,4 @@ LazyLoad: yes
 Roxygen: list(markdown = TRUE)
 URL: https://docs.salmonmse.com/, https://github.com/Blue-Matter/salmonMSE
 BugReports: https://github.com/Blue-Matter/salmonMSE/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
