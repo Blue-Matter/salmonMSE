@@ -119,15 +119,15 @@ Data should passed through a named list with the following entries.
   age, and release strategy** (assumes broodyear is release year minus
   1). Poisson likelihood.
 
-- `cwtcatPT` Array `[Ldyr, Nages, n_r]`. CWT preterminal catch (juvenile
-  fish), **by release year, age, and release strategy**. Poisson
-  likelihood. Set all values to zero to turn off parameters related to
-  the preterminal fishery.
+- `cwtcatPT` Array `[Ldyr, Nages, n_r]`. CWT preterminal kept catch
+  (juvenile fish), **by release year, age, and release strategy**.
+  Poisson likelihood. Set all values to zero to turn off parameters
+  related to the preterminal fishery.
 
-- `cwtcatT` Array `[Ldyr, Nages, n_r]`. CWT terminal catch (returning,
-  mature fish), **by release year, age, and release strategy**. Poisson
-  likelihood. Set all values to zero to turn off parameters related to
-  the terminal fishery.
+- `cwtcatT` Array `[Ldyr, Nages, n_r]`. CWT terminal kept catch
+  (returning, mature fish), **by release year, age, and release
+  strategy**. Poisson likelihood. Set all values to zero to turn off
+  parameters related to the terminal fishery.
 
 - `bvulPT` Vector length `Nages`. Prior mean for the vulnerability at
   age to the preterminal fishery.
@@ -136,14 +136,26 @@ Data should passed through a named list with the following entries.
   to the terminal fishery.
 
 - `RelRegFPT` Vector `Ldyr`. Trend in relative regional preterminal
-  fishing mortality. Fishing mortality is estimated by estimating a
-  scaling coefficient and annual deviations from this vector. Default is
-  `rep(1, d$Ldyr)` (no prior trend) if `cwtcatPT` is provided, otherwise
-  zero.
+  fishing effort. Fishing mortality is estimated by estimating a scaling
+  coefficient and annual deviations from this vector. Default is
+  `rep(1, d$Ldyr)`, i.e., no prior trend, if `cwtcatPT` is provided,
+  otherwise zero.
 
 - `RelRegFT` Vector `Ldyr`. Trend in relative regional terminal fishing
-  mortality. Default is `rep(1, d$Ldyr)` (no prior trend) if `cwtcatT`
-  is provided, otherwise zero.
+  mortality. Default is `rep(1, d$Ldyr)`, i.e., no prior trend, if
+  `cwtcatT` is provided, otherwise zero.
+
+- `releasePT` Vector `Ldyr`. Proportion of catch that is released in the
+  preterminal fishery. Default is `rep(0, d$Ldyr)`.
+
+- `releaseT` Vector `Ldyr`. Proportion of catch that is released in the
+  terminal fishery. Default is `rep(0, d$Ldyr)`.
+
+- `deltaPT` Numeric, proportion of released fish that die in the
+  preterminal fishery. Default is 1, i.e., 100% mortality.
+
+- `deltaT` Numeric, proportion of released fish that die in the terminal
+  fishery. Default is 1, i.e., 100% mortality.
 
 - `bmatt` Vector length `Nages`. Proportion maturing at age, base values
   for converting between spawners and egg production at replacement for

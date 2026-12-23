@@ -50,7 +50,7 @@ The model can include either a preterminal juvenile fishery, terminal return fis
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Fit conditioning model to historical data</h1>
-      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/master/R/CM.R" class="external-link"><code>R/CM.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/dev/R/CM.R" class="external-link"><code>R/CM.R</code></a></small>
       <div class="d-none name"><code>fit_CM.Rd</code></div>
     </div>
 
@@ -148,16 +148,20 @@ and parameter bounds (<code>lower</code> and <code>upper</code>)</p></li>
 <li><p><code>n_r</code> Integer, number of release strategies for CWT, subset of a hatchery-origin brood year that differ in maturity rate. Default is 1.</p></li>
 <li><p><code>cwtrelease</code> Matrix <code>[Ldyr, n_r]</code>, coded wire tag (CWT) releases by <strong>release year and release strategy</strong> (assumes broodyear is release year minus 1)</p></li>
 <li><p><code>cwtesc</code> Array <code>[Ldyr, Nages, n_r]</code>. CWT escapement <strong>by release year, age, and release strategy</strong> (assumes broodyear is release year minus 1). Poisson likelihood.</p></li>
-<li><p><code>cwtcatPT</code> Array <code>[Ldyr, Nages, n_r]</code>. CWT preterminal catch (juvenile fish), <strong>by release year, age, and release strategy</strong>. Poisson likelihood. Set all values to zero to turn off
+<li><p><code>cwtcatPT</code> Array <code>[Ldyr, Nages, n_r]</code>. CWT preterminal kept catch (juvenile fish), <strong>by release year, age, and release strategy</strong>. Poisson likelihood. Set all values to zero to turn off
 parameters related to the preterminal fishery.</p></li>
-<li><p><code>cwtcatT</code> Array <code>[Ldyr, Nages, n_r]</code>. CWT terminal catch (returning, mature fish), <strong>by release year, age, and release strategy</strong>. Poisson likelihood. Set all values to zero to turn off
+<li><p><code>cwtcatT</code> Array <code>[Ldyr, Nages, n_r]</code>. CWT terminal kept catch (returning, mature fish), <strong>by release year, age, and release strategy</strong>. Poisson likelihood. Set all values to zero to turn off
 parameters related to the terminal fishery.</p></li>
 <li><p><code>bvulPT</code> Vector length <code>Nages</code>. Prior mean for the vulnerability at age to the preterminal fishery.</p></li>
 <li><p><code>bvulT</code> Vector length <code>Nages</code>. Prior mean for the vulnerability at age to the terminal fishery.</p></li>
-<li><p><code>RelRegFPT</code> Vector <code>Ldyr</code>. Trend in relative regional preterminal fishing mortality. Fishing mortality is estimated by estimating a scaling
-coefficient and annual deviations from this vector. Default is <code>rep(1, d$Ldyr)</code> (no prior trend) if <code>cwtcatPT</code> is provided, otherwise zero.</p></li>
+<li><p><code>RelRegFPT</code> Vector <code>Ldyr</code>. Trend in relative regional preterminal fishing effort. Fishing mortality is estimated by estimating a scaling
+coefficient and annual deviations from this vector. Default is <code>rep(1, d$Ldyr)</code>, i.e., no prior trend, if <code>cwtcatPT</code> is provided, otherwise zero.</p></li>
 <li><p><code>RelRegFT</code> Vector <code>Ldyr</code>. Trend in relative regional terminal fishing mortality.
-Default is <code>rep(1, d$Ldyr)</code> (no prior trend) if <code>cwtcatT</code> is provided, otherwise zero.</p></li>
+Default is <code>rep(1, d$Ldyr)</code>, i.e., no prior trend, if <code>cwtcatT</code> is provided, otherwise zero.</p></li>
+<li><p><code>releasePT</code> Vector <code>Ldyr</code>. Proportion of catch that is released in the preterminal fishery. Default is <code>rep(0, d$Ldyr)</code>.</p></li>
+<li><p><code>releaseT</code> Vector <code>Ldyr</code>. Proportion of catch that is released in the terminal fishery. Default is <code>rep(0, d$Ldyr)</code>.</p></li>
+<li><p><code>deltaPT</code> Numeric, proportion of released fish that die in the preterminal fishery. Default is 1, i.e., 100% mortality.</p></li>
+<li><p><code>deltaT</code> Numeric, proportion of released fish that die in the terminal fishery. Default is 1, i.e., 100% mortality.</p></li>
 <li><p><code>bmatt</code> Vector length <code>Nages</code>. Proportion maturing at age, base values for converting between spawners and egg production at replacement for the stock-recruit relationship. Also the prior means if year-specific
 maturity rates are estimated. <strong>If estimating maturity, you likely want to tune these values to be close to historical values for reference points.</strong></p></li>
 <li><p><code>mobase</code>. Vector length <code>Nages</code>. Natural mortality at age, base values for converting between spawners and egg production at replacement for the stock-recruit relationship and the

@@ -113,6 +113,7 @@ abundance.
   [`CM_recr()`](https://docs.salmonmse.com/reference/CMfigures.md)
   [`CM_esc()`](https://docs.salmonmse.com/reference/CMfigures.md)
   [`CM_F()`](https://docs.salmonmse.com/reference/CMfigures.md)
+  [`CM_catch()`](https://docs.salmonmse.com/reference/CMfigures.md)
   [`CM_surv()`](https://docs.salmonmse.com/reference/CMfigures.md)
   [`CM_wt()`](https://docs.salmonmse.com/reference/CMfigures.md)
   [`CM_surv2()`](https://docs.salmonmse.com/reference/CMfigures.md)

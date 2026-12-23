@@ -60,6 +60,8 @@ CM_esc(report, year1 = 1, ci = TRUE)
 
 CM_F(report, PT = TRUE, year1 = 1, ci = TRUE)
 
+CM_catch(report, PT = TRUE, year1 = 1, ci = TRUE)
+
 CM_surv(report, year1 = 1, ci = TRUE)
 
 CM_wt(stanfit, year1 = 1, ci = TRUE)
@@ -318,7 +320,12 @@ CM_covariate(x, names, year1 = 1, b, ylab = "Covariate")
 
 &nbsp;
 
-- `CM_F()` returns ggplot of instantaneous fishing mortality
+- `CM_F()` returns ggplot of instantaneous fishing effort (equal to
+  fishing mortality if there is no survival from releases)
+
+&nbsp;
+
+- `CM_catch()` returns ggplot of fishery catch
 
 &nbsp;
 
