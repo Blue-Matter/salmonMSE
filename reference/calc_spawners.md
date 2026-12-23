@@ -6,7 +6,7 @@ additional removals.
 ## Usage
 
 ``` r
-calc_spawners(broodtake, NO, HO, stray, phatchery, premove_HOS, premove_NOS, m)
+calc_spawners(broodtake, NO, HO, stray, phatchery, pIRC_HOS, pIRC_NOS, m)
 ```
 
 ## Arguments
@@ -34,15 +34,15 @@ calc_spawners(broodtake, NO, HO, stray, phatchery, premove_HOS, premove_NOS, m)
   spawning ground. HOB is taken from this subset. Set to `NA` to obtain
   HOB on the way to spawning ground.
 
-- premove_HOS:
+- pIRC_HOS:
 
-  Numeric, proportion of HO fish to remove (after brood). Can also be a
-  function
+  Numeric, proportion of in-river HO fish to remove (after brood). Can
+  also be a function
 
-- premove_NOS:
+- pIRC_NOS:
 
-  Numeric, proportion of NO fish to remove (after brood). Can also be a
-  function
+  Numeric, proportion of in-river NO fish to remove (after brood). Can
+  also be a function
 
 - m:
 
@@ -54,7 +54,8 @@ Named list:
 
 - NOS `[nage, n_g]` natural-origin spawners
 
-- HOS `[nage, n_r]` hatchery-origin spawners
+- HOS `[nage, n_r]` hatchery-origin spawners, local fish and includes
+  strays in `HOS_stray`
 
 - HOS_stray `[nage, n_r]` spawners that are strays
 

@@ -58,9 +58,9 @@
 
       <h1>Custom brood and catch functions</h1>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/dev/vignettes/custom-function.Rmd" class="external-link"><code>vignettes/custom-function.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/master/vignettes/custom-function.Rmd" class="external-link"><code>vignettes/custom-function.Rmd</code></a></small>
       <div class="d-none name"><code>custom-function.Rmd</code></div>
     </div>
 
@@ -349,9 +349,10 @@ harvest rates (coloured points) which should lay on top of the control
 rule:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">simple_SOM</span><span class="op">@</span><span class="va">Harvest</span><span class="op">@</span><span class="va">u_terminal</span> <span class="op">&lt;-</span> <span class="va">catch_function</span></span>
-<span><span class="va">SMSE</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/salmonMSE.html">salmonMSE</a></span><span class="op">(</span><span class="va">simple_SOM</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">Return_sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">SMSE</span><span class="op">@</span><span class="va">Return_NOS</span> <span class="op">+</span> <span class="va">SMSE</span><span class="op">@</span><span class="va">Return_HOS</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">)</span>, <span class="va">sum</span><span class="op">)</span></span>
+<span><span class="va">SMSE</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/salmonMSE.html">salmonMSE</a></span><span class="op">(</span><span class="va">simple_SOM</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## Slot Hatchery@premove_HOS is deprecated in favor of Hatchery@pIRC_HOS</span></span></code></pre>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">Return_sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">SMSE</span><span class="op">@</span><span class="va">Return_NOS</span> <span class="op">+</span> <span class="va">SMSE</span><span class="op">@</span><span class="va">Return_HOS</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span><span class="op">)</span>, <span class="va">sum</span><span class="op">)</span></span>
 <span><span class="va">U_sim</span> <span class="op">&lt;-</span> <span class="va">SMSE</span><span class="op">@</span><span class="va">UT_NOS</span><span class="op">[</span>, <span class="fl">1</span>, <span class="op">]</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">Return</span>, <span class="va">U</span>, type <span class="op">=</span> <span class="st">"l"</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, panel.first <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/graphics/grid.html" class="external-link">grid</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>

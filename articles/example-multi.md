@@ -114,7 +114,7 @@ Hatchery <- lapply(1:ns, function(s) {
     pmax_NOB = 0.7,
     ptarget_NOB = 0.51,
     phatchery = ifelse(s == 1, 0.8, 0),
-    premove_HOS = 0,
+    pIRC_HOS = 0,
     theta = c(100, 80),
     rel_loss = c(0.5, 0.4, 0.1),
     fec_brood = c(0, 0, 5040),
@@ -246,12 +246,21 @@ after 4 generations:
 plot_spawners(out, s = 2, prop = TRUE)
 ```
 
+![](example-multi_files/figure-html/unnamed-chunk-12-1.png)
+
 The reduction in wild spawners are exclusively from strays as no
-hatchery-origin juveniles are present in the second population:
+releases or hatchery-origin juveniles are present in the second
+population:
 
 ``` r
 
-max(out@Njuv_HOS[, 2, , ])
+max(out@Rel[, 2, ], na.rm = TRUE) # Hatchery releases in population 2
+#> [1] 0
+```
+
+``` r
+
+max(out@Njuv_HOS[, 2, , ]) # Hatchery-origin juveniles in population 2
 #> [1] 0
 ```
 
@@ -391,7 +400,7 @@ U <- apply(Catch/Return, 2, median)
 plot(U, type = "o", ylim = c(0, 0.5), xlab = "Year", ylab = "Aggregate harvest rate")
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-17-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-18-1.png)
 
 Due to differing vulnerability and return sizes, the exploitation rate
 on Population 2 is higher:
@@ -403,7 +412,7 @@ plot_fishery(SMSE_A, s = 1, type = "exploit", main = "Population 1", ylim = c(0,
 plot_fishery(SMSE_A, s = 2, type = "exploit", main = "Population 2", ylim = c(0, 0.5))
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-18-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-19-1.png)
 
 Here is the catch composition:
 
@@ -413,7 +422,7 @@ Catch_comp <- apply(SMSE_A@KT_NOS, c(1, 2, 4), sum) |> apply(2:3, median)
 barplot(Catch_comp, xlab = "Year", ylab = "Catch", legend.text = c("Population 1", "Population 2"))
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-19-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-20-1.png)
 
 ### Example B: Aggregate control rule
 
@@ -456,7 +465,7 @@ plot_fishery(SMSE_B, s = 1, type = "exploit", main = "Population 1")
 plot_fishery(SMSE_B, s = 2, type = "exploit", main = "Population 2")
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-21-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-22-1.png)
 
 Both populations experience the same exploitation rate, but Population 2
 is smaller due to lower productivity:
@@ -468,7 +477,7 @@ plot_spawners(SMSE_B, s = 1, prop = FALSE, main = "Population 1", ylim = c(0, 60
 plot_spawners(SMSE_B, s = 2, prop = FALSE, main = "Population 2", ylim = c(0, 60))
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-22-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-23-1.png)
 
 In aggregate, the escapement target of 60 is met:
 
@@ -482,7 +491,7 @@ barplot(
 )
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-23-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-24-1.png)
 
 ### Example C: Mark-selective fishing
 
@@ -586,7 +595,7 @@ U <- apply(Catch/Return, 2, median)
 plot(U, type = "o", ylim = c(0, 0.5), xlab = "Year", ylab = "Harvest rate (hatchery-origin)")
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-25-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-26-1.png)
 
 Exploitation rates, calculated from kept catch and dead discards, differ
 by population and origin. Population 1 with the higher mark rate has
@@ -601,7 +610,7 @@ plot_fishery(SMSE_C, s = 1, type = "exploit", main = "Population 1", ylim = c(0,
 plot_fishery(SMSE_C, s = 2, type = "exploit", main = "Population 2", ylim = c(0, 1))
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-26-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-27-1.png)
 
 With the higher mark rate and exploitation rate on hatchery-origin fish,
 the spawners of Population 1 are more likely to be natural-origin than
@@ -614,4 +623,4 @@ plot_spawners(SMSE_C, s = 1, main = "Population 1", prop = FALSE, ylim = c(0, 60
 plot_spawners(SMSE_C, s = 2, main = "Population 2", prop = FALSE, ylim = c(0, 60))
 ```
 
-![](example-multi_files/figure-html/unnamed-chunk-27-1.png)
+![](example-multi_files/figure-html/unnamed-chunk-28-1.png)

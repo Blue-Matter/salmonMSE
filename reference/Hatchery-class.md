@@ -177,10 +177,18 @@ documentation](https://docs.salmonmse.com/articles/equations.html#hatchery-produ
 
 - `premove_HOS`:
 
+  Deprecated, use `pIRC_HOS`.
+
+- `premove_NOS`:
+
+  Deprecated, use `pIRC_NOS`.
+
+- `pIRC_HOS`:
+
   Numeric or function. The target proportion of the hatchery origin fish
   to be removed from the spawning grounds (in order to ensure a high
   proportion of NOS). The proportion of hatchery fish removed is
-  discounted by the mark rate, i.e., `p = premove_HOS * m`. The removed
+  discounted by the mark rate, i.e., `p = pIRC_HOS * m`. The removed
   hatchery-origin fish do not spawn and are not available for broodtake.
   A value less than one can represent imperfect implementation of weir
   removal. Default is zero. This slot can take a function that returns
@@ -189,13 +197,13 @@ documentation](https://docs.salmonmse.com/articles/equations.html#hatchery-produ
   in-river harvest. The function should be of the form:
   `function(NO, HO, m) {return(p)}`.
 
-- `premove_NOS`:
+- `pIRC_NOS`:
 
   Numeric or function. The target proportion of the natural origin fish
   to be removed from the spawning grounds, for example, through an
   in-river fishery. The proportion of natural fish removed is adjusted
-  by the mark rate, i.e., `p = premove_NOS * (1-m)`. Default is zero.
-  This slot can take a function that returns the proportion (p) based on
+  by the mark rate, i.e., `p = pIRC_NOS * (1-m)`. Default is zero. This
+  slot can take a function that returns the proportion (p) based on
   hatchery-origin and natural-origin abundance (after brood removal),
   thus allowing for bespoke rules for in-river harvest. The function
   should be of the form: `function(NO, HO, m) {return(p)}`.
@@ -297,17 +305,17 @@ showClass("Hatchery")
 #> Name:           phatchery        premove_HOS        premove_NOS
 #> Class:        num.logical       num.function       num.function
 #>                                                                
-#> Name:           fec_brood     p_female_brood       fitness_type
-#> Class:          num.array            numeric          character
+#> Name:            pIRC_HOS           pIRC_NOS          fec_brood
+#> Class:       num.function       num.function          num.array
 #>                                                                
-#> Name:               theta           rel_loss         zbar_start
-#> Class:            numeric            numeric          num.array
+#> Name:      p_female_brood       fitness_type              theta
+#> Class:            numeric          character            numeric
 #>                                                                
-#> Name:  phenotype_variance   fitness_variance       heritability
+#> Name:            rel_loss         zbar_start phenotype_variance
+#> Class:            numeric          num.array            numeric
+#>                                                                
+#> Name:    fitness_variance       heritability      fitness_floor
 #> Class:            numeric            numeric            numeric
-#>                          
-#> Name:       fitness_floor
-#> Class:            numeric
 #> 
 #> Extends: "Hatchery.list"
 ```

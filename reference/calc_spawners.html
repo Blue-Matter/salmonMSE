@@ -36,7 +36,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Calculate spawners after broodtake</h1>
-      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/dev/R/hatchery.R" class="external-link"><code>R/hatchery.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/master/R/hatchery.R" class="external-link"><code>R/hatchery.R</code></a></small>
       <div class="d-none name"><code>calc_spawners.Rd</code></div>
     </div>
 
@@ -46,7 +46,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">calc_spawners</span><span class="op">(</span><span class="va">broodtake</span>, <span class="va">NO</span>, <span class="va">HO</span>, <span class="va">stray</span>, <span class="va">phatchery</span>, <span class="va">premove_HOS</span>, <span class="va">premove_NOS</span>, <span class="va">m</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">calc_spawners</span><span class="op">(</span><span class="va">broodtake</span>, <span class="va">NO</span>, <span class="va">HO</span>, <span class="va">stray</span>, <span class="va">phatchery</span>, <span class="va">pIRC_HOS</span>, <span class="va">pIRC_NOS</span>, <span class="va">m</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -74,12 +74,12 @@
 obtain HOB on the way to spawning ground.</p></dd>
 
 
-<dt id="arg-premove-hos">premove_HOS<a class="anchor" aria-label="anchor" href="#arg-premove-hos"></a></dt>
-<dd><p>Numeric, proportion of HO fish to remove (after brood). Can also be a function</p></dd>
+<dt id="arg-pirc-hos">pIRC_HOS<a class="anchor" aria-label="anchor" href="#arg-pirc-hos"></a></dt>
+<dd><p>Numeric, proportion of in-river HO fish to remove (after brood). Can also be a function</p></dd>
 
 
-<dt id="arg-premove-nos">premove_NOS<a class="anchor" aria-label="anchor" href="#arg-premove-nos"></a></dt>
-<dd><p>Numeric, proportion of NO fish to remove (after brood). Can also be a function</p></dd>
+<dt id="arg-pirc-nos">pIRC_NOS<a class="anchor" aria-label="anchor" href="#arg-pirc-nos"></a></dt>
+<dd><p>Numeric, proportion of in-river NO fish to remove (after brood). Can also be a function</p></dd>
 
 
 <dt id="arg-m">m<a class="anchor" aria-label="anchor" href="#arg-m"></a></dt>
@@ -89,7 +89,7 @@ obtain HOB on the way to spawning ground.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Named list:</p><ul><li><p>NOS <code>[nage, n_g]</code> natural-origin spawners</p></li>
-<li><p>HOS <code>[nage, n_r]</code> hatchery-origin spawners</p></li>
+<li><p>HOS <code>[nage, n_r]</code> hatchery-origin spawners, local fish and includes strays in <code>HOS_stray</code></p></li>
 <li><p>HOS_stray <code>[nage, n_r]</code> spawners that are strays</p></li>
 <li><p>NO_remove <code>[nage, n_g]</code> natural-origin fish removed before spawning</p></li>
 <li><p>HO_remove <code>[nage, n_r]</code> hatchery-origin fish removed before spawning</p></li>

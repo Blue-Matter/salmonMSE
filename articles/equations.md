@@ -19,9 +19,9 @@ input (SOM) or output (SMSE) objects in salmonMSE.*
 
 | Name | Definition | Type | Class | Slot |
 |:---|:---|:---|:---|:---|
-| \\\textrm{NOS}\\ | Natural origin spawners | Natural production | SMSE | NOS |
-| \\\textrm{Fry}^\textrm{NOS}\\ | Fry production by natural origin spawners | Natural production | SMSE | Fry_NOS |
-| \\\textrm{Smolt}^\textrm{NOS}\\ | Smolt production by natural origin spawners | Natural production | SMSE | Smolt_NOS |
+| \\\textrm{NOS}\\ | Natural-origin spawners | Natural production | SMSE | NOS |
+| \\\textrm{Fry}^\textrm{NOS}\\ | Fry production by natural-origin spawners | Natural production | SMSE | Fry_NOS |
+| \\\textrm{Smolt}^\textrm{NOS}\\ | Smolt production by natural-origin spawners | Natural production | SMSE | Smolt_NOS |
 | \\C\_\textrm{egg-smolt}\\ | Carrying capacity of smolts (Beverton-Holt stock-recruit parameter) | Natural production | SOM, Bio | capacity |
 | \\S\_\textrm{max}\\ | Spawner abundance that maximizes smolt production (Ricker stock-recruit parameter) | Natural production | SOM, Bio | Smax |
 | \\\kappa\\ | Productivity (maximum recruitment production rate), units of recruit per spawner | Natural production | SOM, Bio | kappa |
@@ -33,7 +33,7 @@ input (SOM) or output (SMSE) objects in salmonMSE.*
 | \\\textrm{SAR}\\ | Smolt-to-adult recruit survival | Natural production | \- | \- |
 | \\M\\ | Juvenile instantaneous natural mortality (marine environment) by origin | Natural production + Hatchery | SOM, Bio | Mjuv_NOS, Mjuv_HOS |
 | \\s\_\textrm{enroute}\\ | Survival of escapement to spawning grounds and hatchery | Natural production | SOM, Bio | s_enroute |
-| \\\textrm{NOR}\\ | Natural origin return | Natural production | SMSE | Return_NOS |
+| \\\textrm{NOR}\\ | Natural-origin return | Natural production | SMSE | Return_NOS |
 
 ### 1.2 Harvest
 
@@ -48,15 +48,16 @@ input (SOM) or output (SMSE) objects in salmonMSE.*
 
 | Name | Definition | Type | Class | Slot |
 |:---|:---|:---|:---|:---|
-| \\\textrm{HOS}\\ | Hatchery origin spawners | Hatchery | SMSE | HOS |
+| \\\textrm{HOS}\\ | Hatchery-origin spawners | Hatchery | SMSE | HOS |
 | \\\textrm{HOS}\_\textrm{eff}\\ | Effective number of HOS, spawning output discounted by \\\gamma\\ | Hatchery | SMSE | HOSeff |
-| \\\textrm{Fry}^\textrm{HOS}\\ | Fry production by hatchery origin spawners | Hatchery | SMSE | Fry_HOS |
-| \\\textrm{Smolt}^\textrm{HOS}\\ | Smolt production by hatchery origin spawners | Hatchery | SMSE | Smolt_HOS |
+| \\\textrm{Fry}^\textrm{HOS}\\ | Fry production by hatchery-origin spawners | Hatchery | SMSE | Fry_HOS |
+| \\\textrm{Smolt}^\textrm{HOS}\\ | Smolt production by hatchery-origin spawners | Hatchery | SMSE | Smolt_HOS |
 | \\\textrm{Fec}^\textrm{brood}\\ | Fecundity of broodtake (eggs per female) | Hatchery | SOM, Hatchery | fec_brood |
+| \\p^\textrm{female,brood}\\ | Proportion of female spawners in the hatchery | Hatchery | SOM, Hatchery | p_female_brood |
 | \\M\\ | Juvenile instantaneous natural mortality (marine environment) by origin | Natural production + Hatchery | SOM, Bio | Mjuv_NOS, Mjuv_HOS |
-| \\\textrm{NOB}\\ | Natural origin broodtake | Hatchery | SMSE | NOB |
-| \\\textrm{HOB}\\ | Hatchery origin broodtake | Hatchery | SMSE | HOB |
-| \\\textrm{Stray}\\ | External strays of hatchery origin fish | Hatchery | SOM | stray_external |
+| \\\textrm{NOB}\\ | Natural-origin broodtake | Hatchery | SMSE | NOB |
+| \\\textrm{HOB}\\ | Hatchery-origin broodtake | Hatchery | SMSE | HOB |
+| \\\textrm{Stray}\\ | External strays of hatchery-origin fish | Hatchery | SOM | stray_external |
 | \\\textrm{HOB}\_\textrm{stray}\\ | Broodtake from strays | Hatchery | SMSE | HOB_stray |
 | \\\textrm{Brood}^\textrm{avail,import}\\ | Available imported brood (considered 100% marked) | Hatchery | SOM | brood_import |
 | \\\textrm{Brood}^\textrm{import}\\ | Realized imported fish used for brood (considered 100% marked) | Hatchery | SMSE | HOB_import |
@@ -68,13 +69,13 @@ input (SOM) or output (SMSE) objects in salmonMSE.*
 | \\n\_\textrm{subyearling}\\ | Target number of hatchery releases as subyearlings | Hatchery | SOM | n_subyearling |
 | \\m\\ | Mark rate of hatchery-origin fish | Hatchery | SOM | m |
 | \\p^\textrm{esc}\_\textrm{max}\\ | Maximum proportion of total escapement (after en-route mortality) to use as broodtake | Hatchery | SOM | pmax_esc |
-| \\p^\textrm{NOB}\_\textrm{target}\\ | Target proportion of broodtake that is natural origin, i.e., NOB/(NOB + HOB) ratio | Hatchery | SOM | ptarget_NOB |
-| \\p^\textrm{NOB}\_\textrm{max}\\ | Maximum proportion of the natural origin broodtake from the escapement (after en-route mortality), i.e., NOB/NOS ratio | Hatchery | SOM | pmax_NOB |
+| \\p^\textrm{NOB}\_\textrm{target}\\ | Target proportion of broodtake that is natural-origin, i.e., NOB/(NOB + HOB) ratio | Hatchery | SOM | ptarget_NOB |
+| \\p^\textrm{NOB}\_\textrm{max}\\ | Maximum proportion of the natural-origin broodtake from the escapement (after en-route mortality), i.e., NOB/NOS ratio | Hatchery | SOM | pmax_NOB |
 | \\p\_\textrm{NOB}\\ | Realized proportion of brood that is natural-origin | Hatchery | SMSE | pNOB |
-| \\\textrm{HOR}\\ | Hatchery origin return | Hatchery | SMSE | Return_HOS |
-| \\p^\textrm{hatchery}\\ | Proportion of hatchery origin escapement returning to hatchery, available for broodtake | Hatchery | SOM | phatchery |
-| \\p^\textrm{HOS}\_\textrm{removal}\\ | Proportion of hatchery origin fish removed from spawning grounds, not available for broodtake | Hatchery | SOM | premove_HOS |
-| \\p^\textrm{NOS}\_\textrm{removal}\\ | Proportion of natural origin fish removed from spawning grounds, not available for broodtake | Hatchery | SOM | premove_NOS |
+| \\\textrm{HOR}\\ | Hatchery-origin return | Hatchery | SMSE | Return_HOS |
+| \\p^\textrm{hatchery}\\ | Proportion of hatchery-origin escapement returning to hatchery, available for broodtake | Hatchery | SOM | phatchery |
+| \\p^\textrm{IRC,HOS}\\ | Proportion of hatchery-origin fish removed from spawning grounds, not available for broodtake | Hatchery | SOM | pIRC_HOS |
+| \\p^\textrm{IRC,NOS}\\ | Proportion of natural-origin fish removed from spawning grounds, not available for broodtake | Hatchery | SOM | pIRC_NOS |
 | \\\gamma\\ | Reduced reproductive success of HOS | Hatchery | SOM | gamma |
 | \\\bar{z}\\ | Mean phenotypic value of cohort in natural and hatchery environments | Fitness | Internal state variable and SOM | zbar_start |
 | \\\theta\\ | Optimal phenotypic value for natural and hatchery environments | Fitness | SOM | theta |
@@ -84,8 +85,8 @@ input (SOM) or output (SMSE) objects in salmonMSE.*
 | \\\bar{W}\\ | Population fitness in the natural and hatchery environments | Fitness | SMSE | fitness |
 | \\\ell_i\\ | Relative fitness loss at the life stage i (egg, fry, smolt) | Fitness | SOM | rel_loss |
 | \\\textrm{PNI}\\ | Proportionate natural influence | Fitness | SMSE | PNI |
-| \\p\_\textrm{HOSeff}\\ | Proportion of effective hatchery origin spawners (vs. NOS) | Hatchery | SMSE | pHOS_effective |
-| \\p\_\textrm{HOScensus}\\ | Proportion of hatchery origin spawners (vs. NOS) | Hatchery | SMSE | pHOS_census |
+| \\p\_\textrm{HOSeff}\\ | Proportion of effective hatchery-origin spawners (vs. NOS) | Hatchery | SMSE | pHOS_effective |
+| \\p\_\textrm{HOScensus}\\ | Proportion of hatchery-origin spawners (vs. NOS) | Hatchery | SMSE | pHOS_census |
 | \\p^\textrm{WILD}\\ | Proportion of wild spawners | Hatchery | SMSE | p_wild |
 
 ### 1.4 Habitat

@@ -133,7 +133,7 @@ Hatchery <- new(
   pmax_NOB = 0.7,                 
   ptarget_NOB = 0.51,
   phatchery = 0.8,
-  premove_HOS = 0,
+  pIRC_HOS = 0,
   theta = c(100, 80),
   rel_loss = c(0.5, 0.4, 0.1),
   fec_brood = c(0, 0, 5040),
@@ -347,7 +347,7 @@ stochastic replicates:
 
 quantile(PNI_LT, c(0.025, 0.5, 0.975))
 #>      2.5%       50%     97.5% 
-#> 0.6358908 0.7670534 0.8155252
+#> 0.6339167 0.7650159 0.8139276
 ```
 
 Here is the relationship between the performance metrics and

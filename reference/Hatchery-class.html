@@ -36,7 +36,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Class <code>"Hatchery"</code></h1>
-      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/dev/R/define-SOM.R" class="external-link"><code>R/define-SOM.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/master/R/define-SOM.R" class="external-link"><code>R/define-SOM.R</code></a></small>
       <div class="d-none name"><code>Hatchery-class.Rd</code></div>
     </div>
 
@@ -162,16 +162,24 @@ With the default option, <code>NA</code> allows all hatchery origin escapement t
 
 
 <dt><code>premove_HOS</code></dt>
+<dd><p>Deprecated, use <code>pIRC_HOS</code>.</p></dd>
+
+
+<dt><code>premove_NOS</code></dt>
+<dd><p>Deprecated, use <code>pIRC_NOS</code>.</p></dd>
+
+
+<dt><code>pIRC_HOS</code></dt>
 <dd><p>Numeric or function. The target proportion of the hatchery origin fish to be removed from the spawning grounds (in order to
-ensure a high proportion of NOS). The proportion of hatchery fish removed is discounted by the mark rate, i.e., <code>p = premove_HOS * m</code>.
+ensure a high proportion of NOS). The proportion of hatchery fish removed is discounted by the mark rate, i.e., <code>p = pIRC_HOS * m</code>.
 The removed hatchery-origin fish do not spawn and are not available for broodtake. A value less than one can represent
 imperfect implementation of weir removal. Default is zero. This slot can take a function that returns the proportion (p) based on hatchery-origin and natural-origin abundance (after brood removal), thus
 allowing for bespoke rules for in-river harvest. The function should be of the form: <code>function(NO, HO, m) {return(p)}</code>.</p></dd>
 
 
-<dt><code>premove_NOS</code></dt>
+<dt><code>pIRC_NOS</code></dt>
 <dd><p>Numeric or function. The target proportion of the natural origin fish to be removed from the spawning grounds, for example, through an in-river fishery.
-The proportion of natural fish removed is adjusted by the mark rate, i.e., <code>p = premove_NOS * (1-m)</code>.
+The proportion of natural fish removed is adjusted by the mark rate, i.e., <code>p = pIRC_NOS * (1-m)</code>.
 Default is zero. This slot can take a function that returns the proportion (p) based on hatchery-origin and natural-origin abundance (after brood removal), thus
 allowing for bespoke rules for in-river harvest. The function should be of the form: <code>function(NO, HO, m) {return(p)}</code>.</p></dd>
 
@@ -257,17 +265,17 @@ an array by dimension <code>[nsim, maxage, 2]</code>, where the age slot corresp
 <span class="r-out co"><span class="r-pr">#&gt;</span> Name:           phatchery        premove_HOS        premove_NOS</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Class:        num.logical       num.function       num.function</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Name:           fec_brood     p_female_brood       fitness_type</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Class:          num.array            numeric          character</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Name:            pIRC_HOS           pIRC_NOS          fec_brood</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Class:       num.function       num.function          num.array</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Name:               theta           rel_loss         zbar_start</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Class:            numeric            numeric          num.array</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Name:      p_female_brood       fitness_type              theta</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Class:            numeric          character            numeric</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Name:  phenotype_variance   fitness_variance       heritability</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Name:            rel_loss         zbar_start phenotype_variance</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Class:            numeric          num.array            numeric</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Name:    fitness_variance       heritability      fitness_floor</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Class:            numeric            numeric            numeric</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Name:       fitness_floor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Class:            numeric</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Extends: "Hatchery.list"</span>
 </code></pre></div>

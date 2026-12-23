@@ -56,9 +56,9 @@
 
       <h1>Dynamics equations</h1>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/dev/vignettes/equations.Rmd" class="external-link"><code>vignettes/equations.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/Blue-Matter/salmonMSE/blob/master/vignettes/equations.Rmd" class="external-link"><code>vignettes/equations.Rmd</code></a></small>
       <div class="d-none name"><code>equations.Rmd</code></div>
     </div>
 
@@ -95,21 +95,21 @@ Potential stochastic parameters are noted in the package documentation.</p>
 <tbody>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{NOS}\)</span></td>
-<td align="left">Natural origin spawners</td>
+<td align="left">Natural-origin spawners</td>
 <td align="left">Natural production</td>
 <td align="left">SMSE</td>
 <td align="left">NOS</td>
 </tr>
 <tr class="even">
 <td align="left"><span class="math inline">\(\textrm{Fry}^\textrm{NOS}\)</span></td>
-<td align="left">Fry production by natural origin spawners</td>
+<td align="left">Fry production by natural-origin spawners</td>
 <td align="left">Natural production</td>
 <td align="left">SMSE</td>
 <td align="left">Fry_NOS</td>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{Smolt}^\textrm{NOS}\)</span></td>
-<td align="left">Smolt production by natural origin spawners</td>
+<td align="left">Smolt production by natural-origin spawners</td>
 <td align="left">Natural production</td>
 <td align="left">SMSE</td>
 <td align="left">Smolt_NOS</td>
@@ -193,7 +193,7 @@ Potential stochastic parameters are noted in the package documentation.</p>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{NOR}\)</span></td>
-<td align="left">Natural origin return</td>
+<td align="left">Natural-origin return</td>
 <td align="left">Natural production</td>
 <td align="left">SMSE</td>
 <td align="left">Return_NOS</td>
@@ -274,7 +274,7 @@ Potential stochastic parameters are noted in the package documentation.</p>
 <tbody>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{HOS}\)</span></td>
-<td align="left">Hatchery origin spawners</td>
+<td align="left">Hatchery-origin spawners</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">HOS</td>
@@ -289,14 +289,14 @@ Potential stochastic parameters are noted in the package documentation.</p>
 </tr>
 <tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{Fry}^\textrm{HOS}\)</span></td>
-<td align="left">Fry production by hatchery origin spawners</td>
+<td align="left">Fry production by hatchery-origin spawners</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">Fry_HOS</td>
 </tr>
 <tr class="even">
 <td align="left"><span class="math inline">\(\textrm{Smolt}^\textrm{HOS}\)</span></td>
-<td align="left">Smolt production by hatchery origin spawners</td>
+<td align="left">Smolt production by hatchery-origin spawners</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">Smolt_HOS</td>
@@ -309,237 +309,244 @@ Potential stochastic parameters are noted in the package documentation.</p>
 <td align="left">fec_brood</td>
 </tr>
 <tr class="even">
+<td align="left"><span class="math inline">\(p^\textrm{female,brood}\)</span></td>
+<td align="left">Proportion of female spawners in the hatchery</td>
+<td align="left">Hatchery</td>
+<td align="left">SOM, Hatchery</td>
+<td align="left">p_female_brood</td>
+</tr>
+<tr class="odd">
 <td align="left"><span class="math inline">\(M\)</span></td>
 <td align="left">Juvenile instantaneous natural mortality (marine environment) by origin</td>
 <td align="left">Natural production + Hatchery</td>
 <td align="left">SOM, Bio</td>
 <td align="left">Mjuv_NOS, Mjuv_HOS</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(\textrm{NOB}\)</span></td>
-<td align="left">Natural origin broodtake</td>
+<td align="left">Natural-origin broodtake</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">NOB</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{HOB}\)</span></td>
-<td align="left">Hatchery origin broodtake</td>
+<td align="left">Hatchery-origin broodtake</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">HOB</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(\textrm{Stray}\)</span></td>
-<td align="left">External strays of hatchery origin fish</td>
+<td align="left">External strays of hatchery-origin fish</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">stray_external</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{HOB}_\textrm{stray}\)</span></td>
 <td align="left">Broodtake from strays</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">HOB_stray</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(\textrm{Brood}^\textrm{avail,import}\)</span></td>
 <td align="left">Available imported brood (considered 100% marked)</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">brood_import</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{Brood}^\textrm{import}\)</span></td>
 <td align="left">Realized imported fish used for brood (considered 100% marked)</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">HOB_import</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(s_\textrm{yearling}\)</span></td>
 <td align="left">Survival of hatchery eggs to yearling life stage</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">s_egg_smolt</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(s_\textrm{subyearling}\)</span></td>
 <td align="left">Survival of hatchery eggs to subyearling life stage</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">s_egg_subyearling</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(p_\textrm{yearling}\)</span></td>
 <td align="left">Proportion of hatchery releases as yearling (vs. subyearling)</td>
 <td align="left">Hatchery</td>
 <td align="left">Internal state variable</td>
 <td align="left">-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(s_\textrm{prespawn}\)</span></td>
 <td align="left">Survival of adult broodtake in hatchery</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">s_prespawn</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(n_\textrm{yearling}\)</span></td>
 <td align="left">Target number of hatchery releases as yearlings</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">n_yearling</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(n_\textrm{subyearling}\)</span></td>
 <td align="left">Target number of hatchery releases as subyearlings</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">n_subyearling</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(m\)</span></td>
 <td align="left">Mark rate of hatchery-origin fish</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">m</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(p^\textrm{esc}_\textrm{max}\)</span></td>
 <td align="left">Maximum proportion of total escapement (after en-route mortality) to use as broodtake</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">pmax_esc</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(p^\textrm{NOB}_\textrm{target}\)</span></td>
-<td align="left">Target proportion of broodtake that is natural origin, i.e., NOB/(NOB + HOB) ratio</td>
+<td align="left">Target proportion of broodtake that is natural-origin, i.e., NOB/(NOB + HOB) ratio</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">ptarget_NOB</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(p^\textrm{NOB}_\textrm{max}\)</span></td>
-<td align="left">Maximum proportion of the natural origin broodtake from the escapement (after en-route mortality), i.e., NOB/NOS ratio</td>
+<td align="left">Maximum proportion of the natural-origin broodtake from the escapement (after en-route mortality), i.e., NOB/NOS ratio</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">pmax_NOB</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(p_\textrm{NOB}\)</span></td>
 <td align="left">Realized proportion of brood that is natural-origin</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">pNOB</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{HOR}\)</span></td>
-<td align="left">Hatchery origin return</td>
+<td align="left">Hatchery-origin return</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">Return_HOS</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(p^\textrm{hatchery}\)</span></td>
-<td align="left">Proportion of hatchery origin escapement returning to hatchery, available for broodtake</td>
+<td align="left">Proportion of hatchery-origin escapement returning to hatchery, available for broodtake</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">phatchery</td>
 </tr>
-<tr class="even">
-<td align="left"><span class="math inline">\(p^\textrm{HOS}_\textrm{removal}\)</span></td>
-<td align="left">Proportion of hatchery origin fish removed from spawning grounds, not available for broodtake</td>
+<tr class="odd">
+<td align="left"><span class="math inline">\(p^\textrm{IRC,HOS}\)</span></td>
+<td align="left">Proportion of hatchery-origin fish removed from spawning grounds, not available for broodtake</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
-<td align="left">premove_HOS</td>
+<td align="left">pIRC_HOS</td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(p^\textrm{IRC,NOS}\)</span></td>
+<td align="left">Proportion of natural-origin fish removed from spawning grounds, not available for broodtake</td>
+<td align="left">Hatchery</td>
+<td align="left">SOM</td>
+<td align="left">pIRC_NOS</td>
 </tr>
 <tr class="odd">
-<td align="left"><span class="math inline">\(p^\textrm{NOS}_\textrm{removal}\)</span></td>
-<td align="left">Proportion of natural origin fish removed from spawning grounds, not available for broodtake</td>
-<td align="left">Hatchery</td>
-<td align="left">SOM</td>
-<td align="left">premove_NOS</td>
-</tr>
-<tr class="even">
 <td align="left"><span class="math inline">\(\gamma\)</span></td>
 <td align="left">Reduced reproductive success of HOS</td>
 <td align="left">Hatchery</td>
 <td align="left">SOM</td>
 <td align="left">gamma</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(\bar{z}\)</span></td>
 <td align="left">Mean phenotypic value of cohort in natural and hatchery environments</td>
 <td align="left">Fitness</td>
 <td align="left">Internal state variable and SOM</td>
 <td align="left">zbar_start</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\theta\)</span></td>
 <td align="left">Optimal phenotypic value for natural and hatchery environments</td>
 <td align="left">Fitness</td>
 <td align="left">SOM</td>
 <td align="left">theta</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(\sigma^2\)</span></td>
 <td align="left">Variance of phenotypic traits in population</td>
 <td align="left">Fitness</td>
 <td align="left">SOM</td>
 <td align="left">phenotype_variance</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\omega^2\)</span></td>
 <td align="left">Variance of fitness function</td>
 <td align="left">Fitness</td>
 <td align="left">SOM</td>
 <td align="left">fitness_variance</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(h^2\)</span></td>
 <td align="left">Heritability of phenotypic traits</td>
 <td align="left">Fitness</td>
 <td align="left">SOM</td>
 <td align="left">heritability</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\bar{W}\)</span></td>
 <td align="left">Population fitness in the natural and hatchery environments</td>
 <td align="left">Fitness</td>
 <td align="left">SMSE</td>
 <td align="left">fitness</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(\ell_i\)</span></td>
 <td align="left">Relative fitness loss at the life stage i (egg, fry, smolt)</td>
 <td align="left">Fitness</td>
 <td align="left">SOM</td>
 <td align="left">rel_loss</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(\textrm{PNI}\)</span></td>
 <td align="left">Proportionate natural influence</td>
 <td align="left">Fitness</td>
 <td align="left">SMSE</td>
 <td align="left">PNI</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(p_\textrm{HOSeff}\)</span></td>
-<td align="left">Proportion of effective hatchery origin spawners (vs. NOS)</td>
+<td align="left">Proportion of effective hatchery-origin spawners (vs. NOS)</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">pHOS_effective</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><span class="math inline">\(p_\textrm{HOScensus}\)</span></td>
-<td align="left">Proportion of hatchery origin spawners (vs. NOS)</td>
+<td align="left">Proportion of hatchery-origin spawners (vs. NOS)</td>
 <td align="left">Hatchery</td>
 <td align="left">SMSE</td>
 <td align="left">pHOS_census</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><span class="math inline">\(p^\textrm{WILD}\)</span></td>
 <td align="left">Proportion of wild spawners</td>
 <td align="left">Hatchery</td>

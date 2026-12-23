@@ -298,6 +298,11 @@ rule:
 
 simple_SOM@Harvest@u_terminal <- catch_function
 SMSE <- salmonMSE(simple_SOM)
+```
+
+    ## Slot Hatchery@premove_HOS is deprecated in favor of Hatchery@pIRC_HOS
+
+``` r
 
 Return_sim <- apply(SMSE@Return_NOS + SMSE@Return_HOS, c(1, 4), sum)
 U_sim <- SMSE@UT_NOS[, 1, ]
